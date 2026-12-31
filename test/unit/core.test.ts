@@ -10,6 +10,7 @@ import { ko } from '../../src/core/locales/ko.ts';
 import { vi } from '../../src/core/locales/vi.ts';
 import { zh } from '../../src/core/locales/zh.ts';
 import { openTags, renderBlocks, slugify } from '../../src/core/markdown.ts';
+import { findPlace, markOf, readPlaces, remember } from '../../src/core/place.ts';
 import { buildPrompt, filePath } from '../../src/core/prompt.ts';
 import { DEFAULTS, panelBox, readSettings, resetDisplay } from '../../src/core/settings.ts';
 
@@ -34,6 +35,33 @@ test('math is recognized, prices are not', () => {
   assert.match(html('$$\na < b\n$$'), /<div class="math" data-tex="a &lt; b/);
   assert.doesNotMatch(html('`$x$`'), /class="math"/);
   assert.match(html('```math\nx^2\n```'), /data-display/);
+});
+
+test('emoji names become emoji, other colons stay', () => {
+  assert.match(html('Done :tada:'), /<span class="emoji" data-code=":tada:" title=":tada:">🎉<\/span>/);
+  assert.doesNotMatch(html('At 10:30:45 :) `:tada:` :nothing_like_this:'), /class="emoji"/);
+  assert.match(html('## :rocket: Getting started'), /data-slug="rocket-getting-started"/);
+});
+
+test('a reading position follows its block', () => {
+  const place = { block: 1, mark: markOf('b'), part: 0.5 };
+  assert.deepEqual(findPlace(['a', 'b', 'c'], place), { block: 1, part: 0.5 });
+  assert.deepEqual(findPlace(['new', 'new', 'a', 'b', 'c', 'b'], place), { block: 3, part: 0.5 });
+  assert.deepEqual(findPlace(['a', 'changed'], place), { block: 1, part: 0 });
+  assert.deepEqual(findPlace(['a'], place), { block: 0, part: 0 });
+  assert.equal(findPlace([], place), null);
+});
+
+test('reading positions are bounded, replaced and removed', () => {
+  const place = { block: 1, mark: 2, part: 0 };
+  let places = readPlaces([['a', place], ['bad', { block: -1 }], 'junk']);
+  assert.deepEqual(places, [['a', place]]);
+  places = remember(remember(places, 'b', place), 'a', { ...place, block: 5 });
+  assert.deepEqual(places.map(([k, p]) => [k, p.block]), [['b', 1], ['a', 5]]);
+  assert.equal(remember(places, 'a', null).length, 1);
+  for (let i = 0; i < 400; i++) places = remember(places, `k${i}`, place);
+  assert.equal(places.length, 300);
+  assert.equal(places.at(-1)![0], 'k399');
 });
 
 test('diagram fences become figures and other fences stay code', () => {

@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { LANGUAGE_TAGS, resolveLanguage, translator } from '../core/i18n.ts';
 import { ask, type NoteCommand } from '../core/messages.ts';
+import type { Place } from '../core/place.ts';
 import { filePath, type Note } from '../core/prompt.ts';
 import { panelBox, readSettings, type PanelKey, type Settings } from '../core/settings.ts';
 import { Choice } from './controls.tsx';
 import { DocumentView, type Enlarged, type Figure, type Heading } from './document-view.ts';
-import { pause, useAutoReload, useMedia, useOnPaper, useStored, useWindowWidth } from './hooks.ts';
+import { pause, useAutoReload, useMedia, useOnPaper, usePlace, useStored, useWindowWidth } from './hooks.ts';
 import { NotesTab, type Draft } from './notes-panel.tsx';
 import { Outline, Rail } from './outline.tsx';
 import { Resizer } from './resizer.tsx';
@@ -23,6 +24,7 @@ interface Props {
   initialSource: string;
   initialSettings: Settings;
   initialNotes: Note[];
+  initialPlace: Place | null;
 }
 
 interface Selected extends Draft {
@@ -35,7 +37,7 @@ const flag = (on: boolean) => (on ? 'on' : 'off');
 export const notesKey = (url: string) => `notes:${url}`;
 export const readNotes = (stored: unknown): Note[] => (Array.isArray(stored) ? (stored as Note[]) : []);
 
-export function App({ url, name, charset, initialSource, initialSettings, initialNotes }: Props) {
+export function App({ url, name, charset, initialSource, initialSettings, initialNotes, initialPlace }: Props) {
   const [unsaved, setUnsaved] = useState(false);
   const [settings, saveSettings] = useStored('settings', initialSettings, readSettings, () => setUnsaved(true));
   const [notes, setNotes] = useStored(notesKey(url), initialNotes, readNotes, () => setUnsaved(true), (list) => list.length === 0);
@@ -112,6 +114,7 @@ export function App({ url, name, charset, initialSource, initialSettings, initia
     const hash = decodeHash(location.hash);
     if (hash) document.getElementById(hash)?.scrollIntoView();
   }, []);
+  usePlace(settings.rememberPlace, reading, main, view, decodeHash(location.hash) ? null : initialPlace);
   useLayoutEffect(() => view.current!.setLanguage(t, source), [t]);
   useLayoutEffect(() => view.current!.setDark(dark), [dark]);
   useLayoutEffect(() => view.current!.setOutside(!settings.blockOutside), [settings.blockOutside]);

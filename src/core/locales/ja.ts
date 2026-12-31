@@ -55,6 +55,7 @@ export const ja: Messages = {
   'look.reset': '初期設定に戻す',
   'content.mark': '変更箇所に印を付ける',
   'content.reload': 'ファイル変更時に自動更新',
+  'content.place': '読んでいた位置を記憶する',
   'content.number': '見出しに番号を付ける',
   'content.block': '図による外部コンテンツの読み込みをブロック',
   'content.diagrams': '図の表示方法',

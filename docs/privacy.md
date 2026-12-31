@@ -11,7 +11,8 @@ Postil does not collect, send, sell or share any data. It has no server, no acco
 Postil keeps these items in the storage the browser gives the extension on your computer:
 
 - your settings, including custom CSS and prompt texts;
-- your notes: the passage you selected, a few characters before it, the heading above it, your text, and the address of the document.
+- your notes: the passage you selected, a few characters before it, the heading above it, your text, and the address of the document;
+- where you stopped reading, for the last 300 documents: the position and two hashes, of the document's address and of the block you were at. Neither the address nor the text is stored. Turn off **Remember where I stopped reading** to delete this list and keep none.
 
 When a page cannot be printed directly, a copy of the document is kept in memory for the print tab. The browser clears it when it closes.
 

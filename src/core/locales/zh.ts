@@ -55,6 +55,7 @@ export const zh: Messages = {
   'look.reset': '恢复默认设置',
   'content.mark': '标记改动之处',
   'content.reload': '文件变化时自动刷新',
+  'content.place': '记住阅读位置',
   'content.number': '给标题编号',
   'content.block': '阻止图表加载外部内容',
   'content.diagrams': '图表显示为',

@@ -1,6 +1,7 @@
-import { FILE_PATTERNS, EXTENSIONS } from '../core/detect.ts';
+import { documentAddress, FILE_PATTERNS, EXTENSIONS } from '../core/detect.ts';
 import { resolveLanguage, translator } from '../core/i18n.ts';
 import { SCRIPTS, type NoteCommand, type Reply, type Request } from '../core/messages.ts';
+import { readPlaces, remember, type Place } from '../core/place.ts';
 import { readSettings } from '../core/settings.ts';
 
 const SITES = 'sites';
@@ -43,6 +44,7 @@ chrome.permissions.onAdded.addListener(refresh);
 chrome.permissions.onRemoved.addListener(refresh);
 chrome.storage.onChanged.addListener((changes) => {
   const change = changes.settings;
+  if (change && !readSettings(change.newValue).rememberPlace) placing = placing.then(() => chrome.storage.local.remove(PLACES)).catch((e) => console.error(e));
   if (change && readSettings(change.oldValue).language !== readSettings(change.newValue).language) void refresh();
 });
 
@@ -52,6 +54,21 @@ chrome.contextMenus.onClicked.addListener((info, tab) => {
   // Other pages of an allowed site have no viewer to receive this.
   chrome.tabs.sendMessage(tab.id, command).catch(() => undefined);
 });
+
+const PLACES = 'places';
+// All tabs share one stored list, so changes to it wait for each other.
+let placing: Promise<void> = Promise.resolve();
+
+async function placeKey(url: string): Promise<string> {
+  const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(documentAddress(url)));
+  return [...new Uint8Array(hash, 0, 12)].map((byte) => byte.toString(16).padStart(2, '0')).join('');
+}
+
+async function keepPlace(url: string, place: Place | null): Promise<void> {
+  const key = await placeKey(url);
+  const stored = await chrome.storage.local.get(['settings', PLACES]);
+  if (readSettings(stored.settings).rememberPlace) await chrome.storage.local.set({ [PLACES]: remember(readPlaces(stored[PLACES]), key, place) });
+}
 
 async function handle(request: Request, sender: chrome.runtime.MessageSender): Promise<unknown> {
   if (request.type === 'sync-sites') return refresh();
@@ -72,6 +89,16 @@ async function handle(request: Request, sender: chrome.runtime.MessageSender): P
       const response = await fetch(sender.url, { cache: 'no-store' });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       return new TextDecoder(request.charset).decode(await response.arrayBuffer());
+    }
+    case 'place': {
+      const key = await placeKey(sender.url);
+      return readPlaces((await chrome.storage.local.get(PLACES))[PLACES]).find(([k]) => k === key)?.[1] ?? null;
+    }
+    case 'keep-place': {
+      const { url } = sender;
+      const kept = placing.then(() => keepPlace(url, request.place));
+      placing = kept.catch(() => undefined);
+      return kept;
     }
     case 'print': {
       const key = `print:${crypto.randomUUID()}`;

@@ -26,6 +26,7 @@
 ## Nên biết trước khi sửa code
 
 - **Tự tải lại.** File trên máy và localhost được đọc lại hai lần mỗi giây khi tab đang hiện; trang khác thì không. Background là bên đọc file, vì trang không được đọc địa chỉ `file://` của chính nó. Một đoạn được coi là vừa đổi khi nội dung nguồn của nó khác bản trước; các chỗ đã đánh dấu được giữ nguyên cho tới khi người đọc bấm xoá dấu.
+- **Vị trí đang đọc.** Background lưu đoạn nằm trên cùng cửa sổ bằng số thứ tự và mã băm nội dung của đoạn đó, nên vẫn tìm lại được khi file đã sửa hoặc cửa sổ đổi độ rộng. Trang cuộn tới đó ngay khi mở, rồi chỉnh lại lần nữa khi vẽ xong mọi sơ đồ, trừ khi người đọc đã tự cuộn. Địa chỉ có sẵn tiêu đề thì trang tới tiêu đề đó.
 - **Ghi chú.** Ghi chú lưu đoạn trích và phần chữ ngay trước đó, không lưu vị trí, nên sửa chỗ khác trong file thì ghi chú vẫn đúng chỗ. Đoạn trích không còn thì ghi chú báo cho người đọc biết. Ghi chú tạo ở chế độ Nguồn được tìm chính xác từng ký tự trong mã nguồn; khi chuyển sang chế độ Đọc thì chỉ so chữ cái và chữ số, vì các ký hiệu Markdown không còn hiện ra.
 - **PDF.** Trang tự in. GitHub raw bỏ qua lệnh `print()`, nên ở đó một bản sao được mở trong tab của extension để in, dùng chung stylesheet. Cả hai cách đều in theo giao diện sáng.
 - **Quyền truy cập.** File trên máy và GitHub raw được xin lúc cài. Trang khác chỉ được xin khi người đọc bật trong popup.

@@ -15,7 +15,7 @@ When the user opens the popup, Postil reads the address of the current tab to of
 Postil replaces the plain-text view of a Markdown file with its reader by injecting its own packaged script and stylesheet into that page. Diagram and math libraries, also packaged, are injected only when the document contains such content. On sites the user turned on, Postil also registers a small packaged script that checks whether a page is a Markdown file.
 
 **storage**
-Saves the user's display settings and notes on the user's computer.
+Saves the user's display settings, notes and reading positions on the user's computer.
 
 **contextMenus**
 Adds one entry, "Note to AI", shown when text is selected in a Markdown file or on a site the user turned on. It does nothing on pages that are not Markdown.
@@ -35,7 +35,7 @@ No, I am not using remote code. All scripts, WebAssembly and fonts are in the pa
 
 ## Data usage
 
-Tick **Website content** only. Nothing is sent, but the store's policy asks to disclose data that is kept locally too: a note holds the passage it is about, the user's text and the address of the document.
+Tick **Website content** only. Nothing is sent, but the store's policy asks to disclose data that is kept locally too: a note holds the passage it is about, the user's text and the address of the document. Reading positions are kept under a hash of the address, so there is no list of visited pages.
 
 Tick all three certifications:
 

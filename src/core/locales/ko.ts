@@ -55,6 +55,7 @@ export const ko: Messages = {
   'look.reset': '기본값으로 되돌리기',
   'content.mark': '변경된 곳 표시',
   'content.reload': '파일이 바뀌면 새로고침',
+  'content.place': '읽던 위치 기억하기',
   'content.number': '제목에 번호 붙이기',
   'content.block': '다이어그램의 외부 콘텐츠 차단',
   'content.diagrams': '다이어그램 표시 방식',

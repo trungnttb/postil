@@ -17,6 +17,7 @@ export interface Settings {
   css: string;
   markChanges: boolean;
   autoReload: boolean;
+  rememberPlace: boolean;
   numberHeadings: boolean;
   wrapCode: boolean;
   sideNotes: boolean;
@@ -51,6 +52,7 @@ export const DEFAULTS: Settings = {
   css: '',
   markChanges: true,
   autoReload: true,
+  rememberPlace: true,
   numberHeadings: false,
   wrapCode: false,
   sideNotes: false,

@@ -20,7 +20,7 @@ export interface Picked {
 
 /**
  * Notes are anchored by quoted text, so they survive re-rendering and file reloads. Matching ignores
- * whitespace, and a formula counts as one unit written in its TeX source, as it is in the file.
+ * whitespace, and a formula or an emoji counts as one unit written as it is in the file.
  * A loose index ignores everything but letters and digits: it finds a passage quoted from the Markdown
  * source in the rendered text, and the other way round.
  */
@@ -43,8 +43,9 @@ export class TextIndex {
       if (node instanceof Text) add(node, node.data, node.parentElement);
       else if (node instanceof HTMLElement) {
         if (node.matches(SKIP)) return;
-        const { tex, display } = node.dataset;
+        const { tex, display, code } = node.dataset;
         if (node.classList.contains('math') && tex !== undefined) add(node, display ? `$$${tex.trim()}$$` : `$${tex}$`, node.parentElement);
+        else if (node.classList.contains('emoji') && code !== undefined) add(node, code, node.parentElement);
         else node.childNodes.forEach(visit);
       }
     };

@@ -1,6 +1,7 @@
 import { render } from 'preact';
 import { canPoll, documentAddress } from '../core/detect.ts';
 import { ask } from '../core/messages.ts';
+import type { Place } from '../core/place.ts';
 import { decodePath } from '../core/prompt.ts';
 import { readSettings } from '../core/settings.ts';
 import { App, notesKey, readNotes } from '../viewer/app.tsx';
@@ -22,14 +23,18 @@ async function start(): Promise<void> {
   if (document.readyState === 'loading') await new Promise((done) => document.addEventListener('DOMContentLoaded', done, { once: true }));
   const url = documentAddress(location.href);
   const key = notesKey(url);
-  const [stored, { text, charset }] = await Promise.all([chrome.storage.local.get(['settings', key]), readSource(document.body.textContent ?? '')]);
+  const [stored, { text, charset }, place] = await Promise.all([
+    chrome.storage.local.get(['settings', key]),
+    readSource(document.body.textContent ?? ''),
+    ask<Place | null>({ type: 'place' }).catch(() => null),
+  ]);
   const name = decodePath(new URL(url).pathname.split('/').pop()!) || url;
   document.title = name;
   // The page was served as text, in quirks mode or not; only the viewer's own nodes remain.
   document.body.replaceChildren();
   document.body.removeAttribute('style');
   render(
-    <App url={url} name={name} charset={charset} initialSource={text} initialSettings={readSettings(stored.settings)} initialNotes={readNotes(stored[key])} />,
+    <App url={url} name={name} charset={charset} initialSource={text} initialSettings={readSettings(stored.settings)} initialNotes={readNotes(stored[key])} initialPlace={place} />,
     document.body,
   );
 }

@@ -61,6 +61,7 @@ export function ContentTab({ t, settings: s, change }: Props) {
       <div>
         <Switch label={t('content.mark')} on={s.markChanges} onFlip={() => change({ markChanges: !s.markChanges })} />
         <Switch label={t('content.reload')} on={s.autoReload} onFlip={() => change({ autoReload: !s.autoReload })} />
+        <Switch label={t('content.place')} on={s.rememberPlace} onFlip={() => change({ rememberPlace: !s.rememberPlace })} />
         <Switch label={t('content.number')} on={s.numberHeadings} onFlip={() => change({ numberHeadings: !s.numberHeadings })} />
         <Switch label={t('content.block')} on={s.blockOutside} onFlip={() => change({ blockOutside: !s.blockOutside })} />
       </div>

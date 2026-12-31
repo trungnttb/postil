@@ -13,7 +13,7 @@ Postil is a Chrome extension (Manifest V3, TypeScript, Preact, markdown-it) that
 | `npm run dev` | Rebuilds on every change; reload the extension in Chrome afterwards |
 | `npm run check` | Type check |
 | `npm test` | Unit tests |
-| `npm run test:e2e` | Runs `dist/` in Chromium; build first. Add names to run some: `node test/e2e/run.mjs notes pdf`. `BROWSER=msedge` runs them in Edge, as CI does |
+| `npm run test:e2e` | Runs `dist/` in Chromium; build first. Add names to run some: `node test/e2e/run.mjs notes pdf`. `BROWSER=chrome` and `BROWSER=msedge` use the installed browsers, as CI does |
 | `npm run icons` | Renders `static/icons` from `design/logo/option-4*.svg` |
 | `npm run screenshots` | Renders `docs/images` and `store/images` from `samples/`; build first |
 | `npm run package` | Builds and writes the store ZIP to `release/` |
@@ -25,7 +25,7 @@ A change is done when `check`, `test`, `build` and `test:e2e` pass.
 ## Rules
 
 - **No display text in code.** Every word a user reads is a key in `src/core/locales`, in all five languages. The unit tests fail on a missing key or placeholder. The extension's name and description are in `static/_locales`.
-- **Treat documents as hostile.** Their HTML goes through `src/viewer/sanitize.ts`; never insert it another way.
+- **Treat documents as hostile.** Their HTML goes through `src/viewer/sanitize.ts`; never insert it another way, and never insert nodes DOMPurify returned without copying them: Chrome 159 runs handlers it removed. After a change there, run the `pages` test in Chrome and Edge, not only in Chromium.
 - **Send nothing out.** No analytics, no remote fonts, nothing loaded by diagrams unless the reader allows images and data: their markup goes through `src/core/outside.ts`, and `test/e2e/safety.mjs` fails on any request. The privacy policy and the store form promise this.
 - **Ask for no new permission** without a decision in `docs/decisions.md`. Each one needs a reason in `store/form.md` and makes the store review longer.
 - **Load renderers only on demand.** A new diagram kind gets its own file in `src/renderers` and a name in `src/core/messages.ts`.
@@ -45,6 +45,7 @@ A change is done when `check`, `test`, `build` and `test:e2e` pass.
 ## Easy to get wrong
 
 - Notes are found by their text, not by position. The rendered text and the source view each have an exact index; passages from the other view are matched by letters and digits only (`src/viewer/text-index.ts`).
+- The reading position is stored under a hash of the address, never the address itself; the privacy policy promises it.
 - CSS containment on the scrolling element can hide its scrollbar in Chrome, and a `:hover` rule on the scrollbar thumb is not repainted. `viewer.css` works around both.
 - Enter inside a note must ignore `isComposing`, or it breaks Vietnamese, Japanese, Chinese and Korean typing.
 - On GitHub raw, page scripts are blocked and `print()` is ignored. Test such changes with the `RAW` address of the test harness, which sends the same headers.

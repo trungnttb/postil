@@ -1,3 +1,5 @@
+import type { Place } from './place.ts';
+
 export const SCRIPTS = ['mermaid', 'graphviz', 'plantuml', 'vega', 'nomnoml', 'wavedrom', 'katex'] as const;
 export type ScriptName = (typeof SCRIPTS)[number];
 
@@ -14,6 +16,8 @@ export type Request =
   | { type: 'need'; name: ScriptName }
   | { type: 'read'; charset: string }
   | { type: 'print'; job: PrintJob }
+  | { type: 'place' }
+  | { type: 'keep-place'; place: Place | null }
   | { type: 'sync-sites' };
 
 export type Reply<T = undefined> = { ok: true; value: T } | { ok: false; error: string };

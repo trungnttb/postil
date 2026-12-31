@@ -7,7 +7,7 @@ A sample document for trying Postil; the numbers are made up. One service instan
 
 ## Summary
 
-1. The service holds its target up to **200 requests per second**.
+1. The service holds its target up to **200 requests per second** :white_check_mark:
 2. Beyond that, waiting time grows much faster than traffic.
 3. The database connection pool is the first thing to run out.
 

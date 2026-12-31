@@ -1,9 +1,14 @@
-import { useEffect, useMemo, useState } from 'preact/hooks';
+import type { RefObject } from 'preact';
+import { useEffect, useLayoutEffect, useMemo, useState } from 'preact/hooks';
 import { canPoll } from '../core/detect.ts';
 import { ask } from '../core/messages.ts';
+import type { Place } from '../core/place.ts';
+import type { DocumentView } from './document-view.ts';
 
 const POLL_MS = 500;
 const SETTLE_MS = 100;
+const KEEP_MS = 300;
+const TOP_PX = 40;
 
 export const pause = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -103,4 +108,51 @@ export function useAutoReload(on: boolean, url: string, charset: string, source:
       stopped = true;
     };
   }, [on]);
+}
+
+/** Opens the document where the reader stopped, and keeps that place while they scroll the rendered text. */
+export function usePlace(on: boolean, reading: boolean, pane: RefObject<HTMLElement | null>, view: RefObject<DocumentView | null>, initial: Place | null): void {
+  useLayoutEffect(() => {
+    if (!on || !initial) return;
+    const box = pane.current!;
+    let moved = false;
+    const go = () => {
+      const top = view.current!.topOf(initial);
+      if (!moved && top !== null) box.scrollTop += top - box.getBoundingClientRect().top;
+    };
+    go();
+    // Drawings above the place change its height, unless the reader has moved on by then.
+    const inputs = ['wheel', 'pointerdown', 'keydown', 'touchstart'] as const;
+    const stop = () => (moved = true);
+    for (const type of inputs) addEventListener(type, stop, { capture: true, passive: true, once: true });
+    void view.current!.idle().then(() => {
+      go();
+      for (const type of inputs) removeEventListener(type, stop, { capture: true });
+    });
+  }, []);
+
+  useEffect(() => {
+    if (!on || !reading) return;
+    const box = pane.current!;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const keep = () => {
+      clearTimeout(timer);
+      timer = undefined;
+      if (!chrome.runtime?.id) return;
+      const place = box.scrollTop < TOP_PX ? null : view.current!.placeAt(box.getBoundingClientRect().top);
+      void ask({ type: 'keep-place', place }).catch(() => undefined);
+    };
+    const later = () => {
+      clearTimeout(timer);
+      timer = setTimeout(keep, KEEP_MS);
+    };
+    const leave = () => timer !== undefined && keep();
+    box.addEventListener('scroll', later, { passive: true });
+    addEventListener('pagehide', leave);
+    return () => {
+      clearTimeout(timer);
+      box.removeEventListener('scroll', later);
+      removeEventListener('pagehide', leave);
+    };
+  }, [on, reading]);
 }

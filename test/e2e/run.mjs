@@ -4,7 +4,7 @@ import path from 'node:path';
 import { root } from './harness.mjs';
 
 const wanted = process.argv.slice(2);
-const names = ['pages', 'reading', 'notes', 'pdf', 'languages', 'samples', 'source', 'images', 'safety'].filter((n) => !wanted.length || wanted.includes(n));
+const names = ['pages', 'reading', 'notes', 'pdf', 'languages', 'samples', 'source', 'images', 'safety', 'place'].filter((n) => !wanted.length || wanted.includes(n));
 const out = path.join(root, '.scratch/e2e');
 fs.mkdirSync(out, { recursive: true });
 const shot = (page, name) => page.screenshot({ path: path.join(out, `${name}.png`) });

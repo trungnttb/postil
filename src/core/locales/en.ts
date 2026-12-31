@@ -53,6 +53,7 @@ export const en = {
   'look.reset': 'Reset to defaults',
   'content.mark': 'Mark what changed',
   'content.reload': 'Reload when the file changes',
+  'content.place': 'Remember where I stopped reading',
   'content.number': 'Number headings',
   'content.block': 'Block outside content in diagrams',
   'content.diagrams': 'Show diagrams as',

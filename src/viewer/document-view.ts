@@ -2,6 +2,7 @@ import { matchBlocks } from '../core/changes.ts';
 import type { MessageKey, Translate } from '../core/i18n.ts';
 import { renderBlocks, type Block, type DiagramKind } from '../core/markdown.ts';
 import { ask, type ScriptName } from '../core/messages.ts';
+import { findPlace, markOf, type Place } from '../core/place.ts';
 import { registered, type DrawOptions } from '../renderers/registry.ts';
 import { copyText } from './clipboard.ts';
 import { iconElement, toolButton } from './controls.tsx';
@@ -193,6 +194,22 @@ export class DocumentView {
     const head = bare(quote.split('\n')[0]!).slice(0, 30);
     const at = head ? block.source.split('\n').findIndex((line) => bare(line).includes(head)) : -1;
     return block.line + Math.max(0, at);
+  }
+
+  /** The block at a height of the window, and how much of it lies above. */
+  placeAt(top: number): Place | null {
+    const block = this.elements.findIndex((el) => el.getBoundingClientRect().bottom > top);
+    if (block < 0) return null;
+    const box = this.elements[block]!.getBoundingClientRect();
+    return { block, mark: markOf(this.blocks[block]!.source), part: Math.max(0, (top - box.top) / box.height) };
+  }
+
+  /** Height of the window at which a place is now. */
+  topOf(place: Place): number | null {
+    const found = findPlace(this.blocks.map((b) => b.source), place);
+    if (!found) return null;
+    const box = this.elements[found.block]!.getBoundingClientRect();
+    return box.top + box.height * found.part;
   }
 
   private enqueue(job: () => Promise<void>): void {

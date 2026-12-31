@@ -1,5 +1,6 @@
 import MarkdownIt from 'markdown-it';
 import type { Env, StateBlock, Token } from 'markdown-it';
+import { full as emoji } from 'markdown-it-emoji';
 import footnote from 'markdown-it-footnote';
 import hljs from 'highlight.js/lib/common';
 import type { Translate } from './i18n.ts';
@@ -34,6 +35,12 @@ const escape = md.utils.escapeHtml;
 // Bare file names such as "plan.md" are not links; ".md" is also a country domain.
 md.linkify.set({ fuzzyLink: false });
 md.use(footnote);
+// Only names between colons, as on GitHub: ":)" and "8-)" stay text.
+md.use(emoji, { shortcuts: {} });
+md.renderer.rules.emoji = (tokens, i) => {
+  const { content, markup } = tokens[i]!;
+  return `<span class="emoji" data-code=":${escape(markup)}:" title=":${escape(markup)}:">${content}</span>`;
+};
 
 // Inline math needs a non-space next to both dollars and no digit after the closing one, so "$5 and $10" stays text.
 const INLINE_MATH = /^\$(?![\s$])((?:\\.|[^$\\\n])+?)(?<!\s)\$(?!\d)/;
@@ -154,7 +161,7 @@ export function slugify(text: string): string {
     .replace(/\s/g, '-');
 }
 
-const plainText = (token: Token): string => (token.children ?? []).map((c) => (c.type === 'text' || c.type === 'code_inline' ? c.content : c.type === 'softbreak' ? ' ' : '')).join('');
+const plainText = (token: Token): string => (token.children ?? []).map((c) => (c.type === 'text' || c.type === 'code_inline' ? c.content : c.type === 'softbreak' ? ' ' : c.type === 'emoji' ? c.markup : '')).join('');
 
 const VOID = /^(?:area|base|br|col|embed|hr|img|input|link|meta|source|track|wbr)$/i;
 /** How many elements an HTML fragment leaves open; negative when it closes more than it opens. */

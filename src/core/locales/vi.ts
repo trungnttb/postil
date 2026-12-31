@@ -55,6 +55,7 @@ export const vi: Messages = {
   'look.reset': 'Về mặc định',
   'content.mark': 'Đánh dấu chỗ vừa đổi',
   'content.reload': 'Tự tải lại khi file đổi',
+  'content.place': 'Nhớ vị trí đang đọc',
   'content.number': 'Đánh số tiêu đề',
   'content.block': 'Chặn sơ đồ tải nội dung từ bên ngoài',
   'content.diagrams': 'Hiển thị sơ đồ bằng',

@@ -11,7 +11,8 @@ Postil không thu thập, không gửi đi, không bán và không chia sẻ d�
 Postil lưu các mục sau trong vùng lưu trữ mà trình duyệt dành cho extension, ngay trên máy bạn:
 
 - cài đặt của bạn, gồm cả CSS riêng và nội dung prompt;
-- ghi chú của bạn: đoạn đã bôi đen, vài chữ ngay trước đoạn đó, tiêu đề phía trên, nội dung ghi chú và địa chỉ của tài liệu.
+- ghi chú của bạn: đoạn đã bôi đen, vài chữ ngay trước đoạn đó, tiêu đề phía trên, nội dung ghi chú và địa chỉ của tài liệu;
+- vị trí đang đọc của 300 tài liệu gần nhất: gồm vị trí và hai mã băm, một của địa chỉ tài liệu, một của đoạn đang đọc. Postil không lưu địa chỉ hay nội dung ở phần này. Tắt **Nhớ vị trí đang đọc** thì danh sách này bị xoá và không được lưu nữa.
 
 Khi trang không in trực tiếp được, một bản sao của tài liệu được giữ trong bộ nhớ để tab in dùng. Trình duyệt xoá bản này khi bạn đóng nó.
 
