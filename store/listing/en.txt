@@ -27,6 +27,6 @@ PRIVATE
 Settings and notes stay in your browser. No server, no account, no analytics. Postil opens local files, GitHub raw, and only those other sites you turn on yourself.
 
 TO OPEN FILES FROM YOUR COMPUTER
-After installing, open the extension's details in Chrome and turn on "Allow access to file URLs". Then open any .md file in Chrome.
+After installing, open the extension's details in your browser and turn on "Allow access to file URLs". Then open any .md file in the browser.
 
 Open source: https://github.com/trungnttb/postil

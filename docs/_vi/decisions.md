@@ -10,7 +10,7 @@ Tất cả được duyệt ngày 31/12/2026.
 | D2 | Tạo ghi chú bằng nút nổi hoặc menu chuột phải; sao chép từng ghi chú hoặc tất cả | Cần cả hai cách; nhiều khi chỉ gửi một ghi chú |
 | D3 | Không hỗ trợ sơ đồ viết bằng ngôn ngữ D2 (d2lang) | Chủ dự án bỏ |
 | D4 | Viết code mới, chỉ tham khảo simov/markdown-viewer | Tự quyết định được cấu trúc code, tối ưu tốc độ và dung lượng |
-| D5 | Làm Chrome trước, Firefox sau | Làm tốt trên một trình duyệt trước |
+| D5 | Làm Chrome và Edge, Firefox sau | Edge dùng chung file ZIP; Firefox cần manifest riêng và mặc định không cho mở file trên máy |
 | D6 | Hiển thị ngay trong trang đang mở | Địa chỉ không đổi nên tải lại, lịch sử và link tương đối vẫn chạy đúng |
 | D7 | TypeScript, Preact, markdown-it | markdown-it cho biết số dòng trong file, cần cho đánh dấu thay đổi và prompt |
 | D8 | Sáu loại sơ đồ, gặp loại nào mới tải loại đó | Sáu thư viện vẽ cộng lại khoảng 9 MB |

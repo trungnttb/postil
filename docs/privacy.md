@@ -8,12 +8,12 @@ Postil does not collect, send, sell or share any data. It has no server, no acco
 
 ## What is stored, and where
 
-Postil keeps these items in the storage Chrome gives the extension on your computer:
+Postil keeps these items in the storage the browser gives the extension on your computer:
 
 - your settings, including custom CSS and prompt texts;
 - your notes: the passage you selected, a few characters before it, the heading above it, your text, and the address of the document.
 
-When a page cannot be printed directly, a copy of the document is kept in memory for the print tab. Chrome clears it when the browser closes.
+When a page cannot be printed directly, a copy of the document is kept in memory for the print tab. The browser clears it when it closes.
 
 Removing the extension removes all of this. Notes of one document are removed when you delete them.
 

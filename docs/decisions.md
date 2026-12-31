@@ -10,7 +10,7 @@ All accepted on 2026-12-31.
 | D2 | A note starts from a floating button or the right-click menu, and is copied alone or with all others | Both ways were wanted; one note is often enough |
 | D3 | No diagrams in the D2 language (d2lang) | Dropped by the owner |
 | D4 | New code; simov/markdown-viewer is only a reference | Free to choose the structure and optimize speed and size |
-| D5 | Chrome first, Firefox later | One browser to get right first |
+| D5 | Chrome and Edge, Firefox later | Edge runs the same package; Firefox needs its own manifest and has file access off by default |
 | D6 | Render in the open page | The address stays, so reload, history and relative links work |
 | D7 | TypeScript, Preact, markdown-it | markdown-it reports source lines, which change marks and prompts need |
 | D8 | Six diagram kinds, each loaded on demand | Together they are about 9 MB |

@@ -15,6 +15,20 @@ The first version is uploaded by hand, because the store API cannot create an it
 7. **Distribution:** public, all regions. **Test instructions:** paste the notes for the reviewer from `store/form.md`.
 8. Submit for review. Most reviews take a few days, some a few weeks. New developers and access to many sites make them longer.
 
+## Microsoft Edge
+
+Edge takes the same ZIP. Registration is free. Later versions are uploaded by hand too.
+
+1. Register at [Partner Center](https://partner.microsoft.com/dashboard/microsoftedge) with a personal Microsoft account. Country and account type (individual or company) cannot be changed later.
+2. Press **Create new extension** and upload the ZIP.
+3. **Availability:** public, all markets.
+4. **Properties:** category Developer tools. Website: `https://github.com/trungnttb/postil`. Support contact: `https://github.com/trungnttb/postil/issues`
+5. **Privacy:** the texts in `store/form.md` and the same privacy policy address as above.
+6. **Store listings:** paste each description from `store/listing` and upload `logo-300.png`, the two promo tiles and the screenshots from `store/images`. **Duplicate** under an image copies it to the other languages. Search terms are optional.
+7. Press **Publish**, paste the notes for the reviewer into **Notes for certification**, and press **Publish** again. Certification takes up to seven business days.
+
+Edge rejects a name or description that mentions Chrome, so the listings say "the browser".
+
 ## Automatic publishing, set up once
 
 The workflow signs in to Google without a stored key: GitHub proves which repository is running, and Google returns a token that lasts an hour at most.

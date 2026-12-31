@@ -27,6 +27,6 @@ RIÊNG TƯ
 Cài đặt và ghi chú được lưu trong trình duyệt. Không có máy chủ, không cần tài khoản, không thu thập số liệu sử dụng. Postil chỉ chạy trên file trong máy bạn, trên GitHub raw và trên những trang web bạn đã bật Postil.
 
 ĐỂ MỞ FILE TRÊN MÁY
-Cài xong, mở phần chi tiết của extension trong Chrome và bật "Cho phép truy cập vào các URL của tệp" (Allow access to file URLs). Sau đó mở file .md bất kỳ bằng Chrome.
+Cài xong, mở phần chi tiết của extension trong trình duyệt và bật "Cho phép truy cập vào các URL của tệp" (Allow access to file URLs). Sau đó mở file .md bất kỳ bằng trình duyệt.
 
 Mã nguồn mở: https://github.com/trungnttb/postil

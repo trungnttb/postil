@@ -1,6 +1,6 @@
 // The same documents on the three kinds of page: local file, web server, GitHub raw.
 import assert from 'node:assert/strict';
-import { open, RAW } from './harness.mjs';
+import { open, RAW, until } from './harness.mjs';
 
 export default async function (shot) {
   const b = await open();
@@ -28,6 +28,10 @@ export default async function (shot) {
     await popup.getByText('Postil mở được file Markdown trên máy này.').waitFor();
     await popup.setViewportSize({ width: 300, height: 260 });
     await shot(popup, 'popup');
+    // The popup's button opens this address; Edge has to turn it into its own.
+    await popup.goto(`chrome://extensions/?id=${new URL(b.worker.url()).host}`);
+    assert.match(await popup.evaluate(() => location.href), /^(chrome|edge):\/\/extensions\/\?id=/);
+    await until(async () => (await popup.title()).includes('Postil'), 'details of the extension', 5000);
     await popup.close();
 
     const page = await b.visit(b.local('hostile.md'));

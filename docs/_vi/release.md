@@ -15,6 +15,20 @@ Bản đầu tiên phải tải lên bằng tay, vì API của store không tạ
 7. **Distribution:** chọn public và mọi khu vực. **Test instructions:** dán phần ghi chú cho người duyệt trong `store/form.md`.
 8. Gửi duyệt. Phần lớn được duyệt trong vài ngày, có khi vài tuần. Tài khoản mới và quyền truy cập nhiều trang làm việc duyệt lâu hơn.
 
+## Microsoft Edge
+
+Edge dùng đúng file ZIP đó. Đăng ký miễn phí. Các bản sau cũng phải tải lên bằng tay.
+
+1. Đăng ký ở [Partner Center](https://partner.microsoft.com/dashboard/microsoftedge) bằng tài khoản Microsoft cá nhân. Quốc gia và loại tài khoản (cá nhân hay công ty) không đổi được về sau.
+2. Bấm **Create new extension** và tải file ZIP lên.
+3. **Availability:** chọn public và mọi thị trường.
+4. **Properties:** category chọn Developer tools. Website: `https://github.com/trungnttb/postil`. Support contact: `https://github.com/trungnttb/postil/issues`
+5. **Privacy:** dán nội dung trong `store/form.md`, link chính sách quyền riêng tư giống ở trên.
+6. **Store listings:** dán mô tả của từng ngôn ngữ từ `store/listing`, tải `logo-300.png`, hai ảnh quảng cáo và các ảnh chụp màn hình từ `store/images`. Nút **Duplicate** dưới mỗi ảnh chép ảnh đó sang các ngôn ngữ khác. Search terms không bắt buộc.
+7. Bấm **Publish**, dán phần ghi chú cho người duyệt vào **Notes for certification**, rồi bấm **Publish** lần nữa. Microsoft duyệt trong tối đa bảy ngày làm việc.
+
+Edge không duyệt tên hoặc mô tả có chữ Chrome, nên các bản mô tả chỉ viết "trình duyệt".
+
 ## Tự động đẩy lên store, cài đặt một lần
 
 Workflow không cần lưu key của Google. Mỗi lần chạy, GitHub gửi cho Google thông tin xác nhận workflow thuộc repo nào; Google kiểm tra rồi cấp một token, hết hạn sau nhiều nhất một giờ.

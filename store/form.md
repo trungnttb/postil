@@ -1,6 +1,6 @@
 # Answers for the Privacy tab
 
-Paste these into the developer dashboard. Keep them in step with `static/manifest.json` and `docs/privacy.md`.
+Paste these into the dashboard of the Chrome Web Store or Microsoft Edge Add-ons. Keep them in step with `static/manifest.json` and `docs/privacy.md`.
 
 ## Single purpose
 
@@ -27,7 +27,7 @@ Opening Markdown files from the user's computer is the main use of the extension
 GitHub serves Markdown files there as plain text. Postil displays them.
 
 **Optional host permissions: http://\*/\*, https://\*/\***
-Markdown files can be on any site, such as a company server. Nothing is granted at installation. The user turns Postil on for one site at a time in the popup, Chrome asks for that site only, and the user can turn it off in the same place.
+Markdown files can be on any site, such as a company server. Nothing is granted at installation. The user turns Postil on for one site at a time in the popup, the browser asks for that site only, and the user can turn it off in the same place.
 
 ## Remote code
 

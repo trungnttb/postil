@@ -8,12 +8,12 @@ Postil không thu thập, không gửi đi, không bán và không chia sẻ d�
 
 ## Lưu những gì, ở đâu
 
-Postil lưu các mục sau trong vùng lưu trữ mà Chrome dành cho extension, ngay trên máy bạn:
+Postil lưu các mục sau trong vùng lưu trữ mà trình duyệt dành cho extension, ngay trên máy bạn:
 
 - cài đặt của bạn, gồm cả CSS riêng và nội dung prompt;
 - ghi chú của bạn: đoạn đã bôi đen, vài chữ ngay trước đoạn đó, tiêu đề phía trên, nội dung ghi chú và địa chỉ của tài liệu.
 
-Khi trang không in trực tiếp được, một bản sao của tài liệu được giữ trong bộ nhớ để tab in dùng. Chrome xoá bản này khi bạn đóng trình duyệt.
+Khi trang không in trực tiếp được, một bản sao của tài liệu được giữ trong bộ nhớ để tab in dùng. Trình duyệt xoá bản này khi bạn đóng nó.
 
 Gỡ extension thì mọi dữ liệu trên bị xoá. Ghi chú của một tài liệu mất khi bạn xoá chúng.
 

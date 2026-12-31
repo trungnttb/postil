@@ -13,7 +13,7 @@ Postil is a Chrome extension (Manifest V3, TypeScript, Preact, markdown-it) that
 | `npm run dev` | Rebuilds on every change; reload the extension in Chrome afterwards |
 | `npm run check` | Type check |
 | `npm test` | Unit tests |
-| `npm run test:e2e` | Runs `dist/` in Chromium; build first. Add names to run some: `node test/e2e/run.mjs notes pdf` |
+| `npm run test:e2e` | Runs `dist/` in Chromium; build first. Add names to run some: `node test/e2e/run.mjs notes pdf`. `BROWSER=msedge` runs them in Edge, as CI does |
 | `npm run icons` | Renders `static/icons` from `design/logo/option-4*.svg` |
 | `npm run screenshots` | Renders `docs/images` and `store/images` from `samples/`; build first |
 | `npm run package` | Builds and writes the store ZIP to `release/` |

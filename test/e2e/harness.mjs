@@ -12,7 +12,10 @@ export const PAGE = { format: 'A4', printBackground: true, margin: { top: '16mm'
 const EXPECTED = /^Blocked script execution in 'https:\/\/raw|^Ignored call to 'print\(\)'/;
 const fixture = (name) => fs.readFileSync(path.join(root, 'test/fixtures', name), 'utf8');
 
-/** Starts Chromium with the built extension and gives each scenario its own profile and copies of the fixtures. */
+/** Playwright's name of the browser to test, for example msedge. */
+const CHANNEL = process.env.BROWSER || 'chromium';
+
+/** Starts the browser with the built extension and gives each scenario its own profile and copies of the fixtures. */
 export async function open({ locale = 'vi-VN', ...options } = {}) {
   const work = fs.mkdtempSync(path.join(os.tmpdir(), 'postil-e2e-'));
   // The permission prompt cannot be answered from a test, so this copy is granted the local server up front.
@@ -25,13 +28,17 @@ export async function open({ locale = 'vi-VN', ...options } = {}) {
   fs.writeFileSync(file, JSON.stringify(manifest));
 
   const context = await chromium.launchPersistentContext(path.join(work, 'profile'), {
-    channel: 'chromium',
+    channel: CHANNEL,
     headless: true,
     locale,
     viewport: { width: 1360, height: 860 },
-    args: [`--disable-extensions-except=${extension}`, `--load-extension=${extension}`, `--lang=${locale}`],
+    args: ['--enable-unsafe-extension-debugging', `--lang=${locale}`],
+    ignoreDefaultArgs: ['--disable-extensions'],
     ...options,
   });
+  // Chrome and Edge no longer accept --load-extension; this works in every browser.
+  const devtools = await context.browser().newBrowserCDPSession();
+  await devtools.send('Extensions.loadUnpacked', { path: extension });
   // The headers GitHub's raw host sends.
   await context.route(`${RAW}*`, (route) =>
     route.fulfill({
