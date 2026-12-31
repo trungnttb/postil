@@ -10,7 +10,7 @@ The first version is uploaded by hand, because the store API cannot create an it
 2. Run `npm run package`. The ZIP is in `release/`.
 3. Register at the [developer dashboard](https://chrome.google.com/webstore/devconsole): accept the terms, pay the one-time fee, verify the contact email, turn on 2-step verification, and declare whether you are a trader. The account's email cannot be changed later.
 4. Press **New item** and upload the ZIP.
-5. **Store listing:** paste the description of each language from `store/listing`. Name and summary come from the package. Category: Developer Tools. Upload from `store/images`: the five screenshots, `promo-small.png` and `promo-marquee.png`. The Vietnamese listing has its own screenshots, the other languages use the English ones.
+5. **Store listing:** paste the description of each language from `store/listing`. Name and summary come from the package. Category: Developer Tools. Upload from `store/images`: the five screenshots, `promo-small.png` and `promo-marquee.png`. The Vietnamese listing has its own screenshots, the other languages use the English ones. Write the descriptions in sentences: a line that only lists product names, such as every supported diagram kind, is rejected as keyword spam.
 6. **Privacy:** answer with the texts in `store/form.md`. Privacy policy address: `https://github.com/trungnttb/postil/blob/main/docs/privacy.md`
 7. **Distribution:** public, all regions. **Test instructions:** paste the notes for the reviewer from `store/form.md`.
 8. Submit for review. Most reviews take a few days, some a few weeks. New developers and access to many sites make them longer.

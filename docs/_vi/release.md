@@ -10,7 +10,7 @@ Bản đầu tiên phải tải lên bằng tay, vì API của store không tạ
 2. Chạy `npm run package`. File ZIP nằm trong `release/`.
 3. Đăng ký ở [trang dành cho nhà phát triển](https://chrome.google.com/webstore/devconsole): đồng ý điều khoản, trả phí một lần, xác minh email liên hệ, bật xác minh hai bước, và khai bạn có phải là người kinh doanh (trader) hay không. Email của tài khoản không đổi được về sau.
 4. Bấm **New item** và tải file ZIP lên.
-5. **Store listing:** dán mô tả của từng ngôn ngữ từ `store/listing`. Tên và mô tả ngắn được lấy từ file ZIP. Category chọn Developer Tools. Tải ảnh từ `store/images`: năm ảnh chụp màn hình, `promo-small.png` và `promo-marquee.png`. Bản tiếng Việt có ảnh riêng, các ngôn ngữ khác dùng ảnh tiếng Anh.
+5. **Store listing:** dán mô tả của từng ngôn ngữ từ `store/listing`. Tên và mô tả ngắn được lấy từ file ZIP. Category chọn Developer Tools. Tải ảnh từ `store/images`: năm ảnh chụp màn hình, `promo-small.png` và `promo-marquee.png`. Bản tiếng Việt có ảnh riêng, các ngôn ngữ khác dùng ảnh tiếng Anh. Mô tả phải viết thành câu: dòng chỉ liệt kê tên sản phẩm, ví dụ tên mọi loại sơ đồ được hỗ trợ, sẽ bị từ chối vì nhồi từ khoá.
 6. **Privacy:** trả lời bằng nội dung trong `store/form.md`. Link chính sách quyền riêng tư: `https://github.com/trungnttb/postil/blob/main/docs/privacy.md`
 7. **Distribution:** chọn public và mọi khu vực. **Test instructions:** dán phần ghi chú cho người duyệt trong `store/form.md`.
 8. Gửi duyệt. Phần lớn được duyệt trong vài ngày, có khi vài tuần. Tài khoản mới và quyền truy cập nhiều trang làm việc duyệt lâu hơn.

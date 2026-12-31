@@ -12,16 +12,16 @@ THẤY NGAY CHỖ VỪA SỬA
 • Chỗ vừa đổi được đánh dấu trong nội dung và mục lục, vị trí đang đọc giữ nguyên.
 
 HIỂN THỊ ĐỦ NỘI DUNG
-• Sơ đồ: Mermaid, Graphviz, PlantUML, Vega-Lite, Nomnoml, WaveDrom
-• Công thức toán bằng KaTeX
-• Bảng, checklist, chú thích cuối trang, khung cảnh báo, tô màu code
-• Phóng to sơ đồ và ảnh, hoặc xem toàn màn hình
-• Lưu thành PDF
+• Sơ đồ viết bằng code, ví dụ Mermaid, được hiển thị thành hình.
+• Công thức toán hiển thị đẹp như trong sách giáo khoa.
+• Bảng và checklist được trình bày rõ ràng, code được tô màu theo cú pháp.
+• Sơ đồ và ảnh có thể phóng to hoặc xem toàn màn hình.
+• Lưu toàn bộ tài liệu thành PDF.
 
 CHỈNH THEO Ý BẠN
-• Chế độ sáng và tối, bảy bộ màu, hai mức mật độ
-• Phông chữ, cỡ chữ, độ rộng cột, khoảng cách dòng, CSS riêng
-• Giao diện tiếng Anh, Việt, Nhật, Trung giản thể, Hàn
+• Chuyển giữa chế độ sáng và tối, chọn một trong bảy bộ màu.
+• Chỉnh cỡ chữ và độ rộng phần nội dung cho dễ đọc, hoặc thêm CSS riêng.
+• Giao diện hỗ trợ năm ngôn ngữ.
 
 RIÊNG TƯ
 Cài đặt và ghi chú được lưu trong trình duyệt. Không có máy chủ, không cần tài khoản, không thu thập số liệu sử dụng. Postil chỉ chạy trên file trong máy bạn, trên GitHub raw và trên những trang web bạn đã bật Postil.

@@ -12,16 +12,16 @@ SEE WHAT CHANGED
 • Changes are marked in the text and in the outline, and you keep your place.
 
 EVERYTHING IN YOUR DOCUMENT
-• Diagrams: Mermaid, Graphviz, PlantUML, Vega-Lite, Nomnoml, WaveDrom
-• Math with KaTeX
-• Tables, task lists, footnotes, alerts, highlighted code
-• Enlarge diagrams and images, or view them full screen
-• Save as PDF
+• Diagrams written as code, such as Mermaid, are drawn as pictures.
+• Math formulas are typeset.
+• Tables and task lists are laid out clearly, and code is colored.
+• Any diagram or image can be enlarged or viewed full screen.
+• The whole document can be saved as a PDF.
 
 MAKE IT YOURS
-• Light and dark, seven color themes, two densities
-• Font, text size, column width, line height, your own CSS
-• English, Vietnamese, Japanese, Simplified Chinese, Korean
+• Switch between light and dark, and pick one of seven color themes.
+• Set the text size and column width that suit you, or add your own CSS.
+• The interface is available in five languages.
 
 PRIVATE
 Settings and notes stay in your browser. No server, no account, no analytics. Postil opens local files, GitHub raw, and only those other sites you turn on yourself.
