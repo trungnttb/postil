@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>Postil: a margin rule that bends to make room for a note</title>
+  <rect x="8" y="8" width="112" height="112" rx="26" fill="#0a64d6"/>
+  <path d="M50 8V36H54a28 28 0 0 1 0 56H50V120" fill="none" stroke="#ffffff" stroke-width="10" stroke-linejoin="round"/>
+  <circle cx="52" cy="64" r="14" fill="#ffb224"/>
+</svg>

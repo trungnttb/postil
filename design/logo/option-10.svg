@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>Postil: a bold P whose stem is a stack of text lines, with its note at the foot</title>
+  <rect x="9" y="9" width="110" height="110" rx="25" fill="#ffffff" stroke="#c9ccd2" stroke-width="2"/>
+  <!-- Bowl shares the weight of the lines: it extends the first and the third -->
+  <path d="M55 30H73a17 17 0 0 1 0 34H55" fill="none" stroke="#0a64d6" stroke-width="13"/>
+  <!-- Gaps are a third of the line height, so the stem still reads as one stroke -->
+  <g fill="#1d1d1f">
+    <rect x="32" y="23.500" width="24" height="13" rx="3"/>
+    <rect x="32" y="40.500" width="24" height="13" rx="3"/>
+    <rect x="32" y="57.500" width="24" height="13" rx="3"/>
+    <rect x="32" y="74.500" width="24" height="13" rx="3"/>
+    <rect x="32" y="91.500" width="24" height="13" rx="3"/>
+  </g>
+  <!-- Flush with the bowl's right side: centred under it, the two read as a question mark -->
+  <rect x="76.500" y="84.500" width="20" height="20" rx="4.500" fill="#ff9f0a"/>
+</svg>

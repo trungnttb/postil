@@ -1,0 +1,44 @@
+{
+  "name": "postil",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "repository": "github:trungnttb/postil",
+  "description": "A Markdown viewer for the browser that sends your notes back to the AI that wrote the document.",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/build.mjs --watch",
+    "icons": "node scripts/icons.mjs",
+    "screenshots": "node scripts/screenshots.mjs",
+    "package": "npm run build && node scripts/package.mjs",
+    "check": "tsc --noEmit",
+    "test": "node --test test/unit/*.test.ts",
+    "test:e2e": "node test/e2e/run.mjs"
+  },
+  "dependencies": {
+    "@plantuml/core": "^1.2026.10",
+    "@viz-js/viz": "^3.32.0",
+    "dompurify": "^3.5.2",
+    "highlight.js": "^11.13.0",
+    "katex": "^0.19.6",
+    "markdown-it": "^15.3.0",
+    "markdown-it-footnote": "^4.2.0",
+    "mermaid": "^13.0.0",
+    "nomnoml": "^1.7.0",
+    "onml": "^2.5.0",
+    "preact": "^11.3.0",
+    "vega": "^6.5.0",
+    "vega-interpreter": "^2.3.7",
+    "vega-lite": "^6.5.0",
+    "wavedrom": "^3.11.1"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.3.10",
+    "@types/markdown-it": "^14.2.0",
+    "@types/node": "^26.6.12",
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.66.1",
+    "typescript": "^7.1.2"
+  }
+}

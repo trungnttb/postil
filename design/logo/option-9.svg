@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>Postil: lines of text form the stem of a P, with its note at the foot</title>
+  <rect x="9" y="9" width="110" height="110" rx="25" fill="#ffffff" stroke="#c9ccd2" stroke-width="2"/>
+  <!-- Bowl: runs out of the first line and back into the fourth -->
+  <path d="M52 29H71a21 21 0 0 1 0 42H52" fill="none" stroke="#0a64d6" stroke-width="8"/>
+  <g fill="#1d1d1f">
+    <rect x="32" y="25" width="25" height="8" rx="4"/>
+    <rect x="32" y="39.500" width="25" height="7" rx="3.500"/>
+    <rect x="32" y="53.500" width="25" height="7" rx="3.500"/>
+    <rect x="32" y="67" width="25" height="8" rx="4"/>
+    <rect x="32" y="81.500" width="25" height="7" rx="3.500"/>
+    <rect x="32" y="95.500" width="17" height="7" rx="3.500"/>
+  </g>
+  <!-- Flush with the bowl's right side: centred under it, the two read as a question mark -->
+  <rect x="77" y="84.500" width="18" height="18" rx="4" fill="#ff9f0a"/>
+</svg>

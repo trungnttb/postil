@@ -1,0 +1,28 @@
+<style>
+.app{display:grid;grid-template-rows:44px minmax(0,1fr);height:100%}.jump{display:flex;align-items:center;gap:4px;padding:0 10px 0 16px;background:var(--bar);border-bottom:1px solid var(--line)}.jump .here{display:flex;align-items:center;gap:7px;padding:6px 10px;border-radius:7px;min-width:0;font-weight:600}.jump .here:hover,.jump .here[aria-expanded=true]{background:var(--fill)}.jump .here span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.menu{position:absolute;top:48px;left:124px;z-index:4;width:320px;max-width:calc(100% - 32px);box-sizing:border-box;padding:6px;border-radius:11px;background:var(--pop);border:1px solid var(--line);box-shadow:var(--sh);display:flex;flex-direction:column}.menu button{display:flex;gap:10px;text-align:left;padding:7px 10px;border-radius:6px}.menu button:hover{background:var(--accbg);color:#fff}.menu button:hover .num{color:#fff}.num{color:var(--mut);width:26px;flex:none;font-variant-numeric:tabular-nums}.menu button[aria-current=true]{font-weight:600;background:var(--fill)}
+.chk{padding:6px 10px;border-radius:7px;display:flex;align-items:center;gap:7px;white-space:nowrap}.chk:hover{background:var(--fill)}.chk i{width:14px;height:14px;box-sizing:border-box;border:1.5px solid var(--mut);border-radius:4px;display:block;position:relative}.chk[aria-pressed=true] i{background:var(--accbg);border-color:var(--accbg)}.chk[aria-pressed=true] i:after{content:"";position:absolute;left:3px;top:0;width:3px;height:6px;border:solid #fff;border-width:0 1.8px 1.8px 0;transform:rotate(42deg)}
+.sci .doc{padding:52px 64px 50vh;counter-reset:a}.sci .doc h2,.sci .doc h3,.sci .doc h1{font-family:"IBM Plex Sans",var(--ui)}.sci .doc h1{font-weight:600}.sci .doc h2{border-top:1px solid var(--line);padding-top:.8em;font-weight:600}.sci .doc h3{font-weight:600}.sci .doc table{font-family:"IBM Plex Sans",var(--ui);font-size:.86em}
+.sci .doc h2{counter-increment:a;counter-reset:b;position:relative}.sci .doc h3{counter-increment:b;position:relative}.sci[data-num=on] .doc h2:before,.sci[data-num=on] .doc h3:before{position:absolute;right:100%;margin-right:16px;color:var(--mut);font-weight:400;font-variant-numeric:tabular-nums}.sci[data-num=on] .doc h2:before{content:counter(a)}.sci[data-num=on] .doc h3:before{content:counter(a) "." counter(b)}
+@media(min-width:1000px){.sci[data-notes=on] .doc{padding-right:344px}.sci[data-notes=on] .note{display:block;float:right;clear:right;width:232px;margin:4px -280px 12px 0;font:13px/1.5 "IBM Plex Sans",var(--ui);color:var(--mut)}.sci[data-notes=on] .note>b{color:var(--acc);margin-right:3px}.sci[data-notes=on] .note code{font-size:12px}.sci[data-notes=on] .foot{display:none}}
+@media(max-width:760px){.chk span{display:none}.file{display:none}.menu{left:16px}.sci .doc{padding:32px 20px 80px 52px}}
+</style>
+@@SPLIT@@
+<div class="v" data-theme="{{theme}}" data-acc="{{acc}}">
+<div class="app">
+<header class="jump">
+<span class="file" style="color: var(--mut); white-space: nowrap">cap-quyen.md</span>
+<svg class="ico file" viewBox="0 0 20 20" aria-hidden="true" style="width: 13px; height: 13px; color: var(--mut); flex: none"><path d="M7 4l6 6-6 6"></path></svg>
+<button class="here" aria-expanded="{{toc}}" onClick="{{toggleToc}}"><span>{{here}}</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" style="width: 13px; height: 13px; flex: none"><path d="M5 8l5 5 5-5"></path></svg></button>
+<div style="flex: 1"></div>
+<button class="chk" aria-label="Đánh số mục" aria-pressed="{{num}}" onClick="{{toggleNum}}"><i></i><span>Đánh số mục</span></button>
+<button class="chk" aria-label="Ghi chú bên lề" aria-pressed="{{notes}}" onClick="{{toggleNotes}}"><i></i><span>Ghi chú bên lề</span></button>
+<button class="ib" aria-label="Đổi phông chữ" onClick="{{nextFont}}" style="font-family: 'Source Serif 4', serif; font-size: 16px; font-weight: 600">Aa</button>
+<button class="ib" aria-label="Đổi sáng tối" onClick="{{flip}}"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"></circle><path d="M10 3v14a7 7 0 0 0 0-14z" fill="currentColor"></path></svg></button>
+</header>
+<main class="scroll sci" ref="{{pane}}" onScroll="{{onScroll}}" data-num="{{numAttr}}" data-notes="{{notesAttr}}"><article class="doc" data-font="{{font}}" style="font-size: {{size}}px; max-width: {{width}}px; line-height: {{lh}}">
+@@DOC@@
+</article></main>
+</div>
+<sc-if value="{{toc}}" hint-placeholder-val="{{ false }}"><nav class="menu" aria-label="Mục lục"><sc-for list="{{items}}" as="h" hint-placeholder-count="6"><button aria-current="{{h.on}}" onClick="{{h.go}}"><span class="num">{{h.n}}</span><span>{{h.t}}</span></button></sc-for></nav></sc-if>
+</div>

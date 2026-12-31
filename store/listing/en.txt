@@ -1,0 +1,32 @@
+Postil opens Markdown files as a clean, readable page, and turns the notes you write on them into a prompt for your AI tool.
+
+AI tools write long plans, reports and design documents in Markdown. Postil makes them pleasant to read. When something needs changing, mark it in place instead of describing where it is.
+
+NOTES THAT BECOME A PROMPT
+• Select a passage, press "Note to AI" or right-click, and write what should change.
+• Copy one note or all of them. The prompt includes the file path, line number, quote and your request.
+• Edit the text placed before and after the notes.
+
+SEE WHAT CHANGED
+• A local file reloads by itself when it is saved.
+• Changes are marked in the text and in the outline, and you keep your place.
+
+EVERYTHING IN YOUR DOCUMENT
+• Diagrams: Mermaid, Graphviz, PlantUML, Vega-Lite, Nomnoml, WaveDrom
+• Math with KaTeX
+• Tables, task lists, footnotes, alerts, highlighted code
+• Enlarge diagrams and images, or view them full screen
+• Save as PDF
+
+MAKE IT YOURS
+• Light and dark, seven color themes, two densities
+• Font, text size, column width, line height, your own CSS
+• English, Vietnamese, Japanese, Simplified Chinese, Korean
+
+PRIVATE
+Settings and notes stay in your browser. No server, no account, no analytics. Postil opens local files, GitHub raw, and only those other sites you turn on yourself.
+
+TO OPEN FILES FROM YOUR COMPUTER
+After installing, open the extension's details in Chrome and turn on "Allow access to file URLs". Then open any .md file in Chrome.
+
+Open source: https://github.com/trungnttb/postil

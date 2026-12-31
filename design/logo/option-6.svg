@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>Postil: a pen-drawn pilcrow, the mark scribes used to open a passage</title>
+  <rect x="8" y="8" width="112" height="112" rx="26" fill="#ffb224"/>
+  <g fill="#1d1d1f">
+    <!-- Bowl and first stem; the stem ends in a slanted nib cut -->
+    <path d="M71 26v73l-11 7V76C40 77 26 67 26 51s14-25 34-25z"/>
+    <!-- Second stem -->
+    <path d="M79 26h11v73l-11 7z"/>
+    <!-- Head stroke with a pen flick at the end -->
+    <path d="M56 26h38c5 0 8-2 10-6 2 10-3 17-12 17H56z"/>
+  </g>
+  <!-- Incised line that follows the bowl, as in an inked initial -->
+  <path d="M52 35C41 37 36 43 36 51s5 14 16 16" fill="none" stroke="#ffb224" stroke-width="4" stroke-linecap="round"/>
+</svg>

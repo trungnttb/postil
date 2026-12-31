@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>B · Mục lục thu gọn, sáng</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&amp;display=swap">
+<style>
+body{margin:0}a{color:#0a64d6}a:hover{color:#084fa9}
+.v{--bg:#fff;--side:#f2f2f4;--bar:#fafafb;--pop:#fff;--tx:#1d1d1f;--mut:#62626a;--line:#dcdce0;--fill:#e7e7eb;--code:#f4f4f6;--acc:#0a64d6;--accbg:#0a64d6;--k:#9b2583;--s:#1b6b38;--n:#0b5cad;--sh:0 10px 34px rgba(0,0,0,.16);--ui:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,"JetBrains Mono",monospace;height:100vh;min-height:480px;box-sizing:border-box;background:var(--bg);color:var(--tx);font:13px/1.4 var(--ui);position:relative;overflow:hidden}
+.v[data-theme=sepia]{--bg:#f6efdf;--side:#ece3cf;--bar:#f1e9d7;--pop:#fbf6ea;--tx:#33291c;--mut:#6b5c45;--line:#dccfb4;--fill:#e6dac0;--code:#ede4d0}
+.v[data-theme=dark]{color-scheme:dark;--bg:#1e1e20;--side:#28282b;--bar:#2a2a2d;--pop:#303034;--tx:#e8e8eb;--mut:#a6a6ae;--line:#3d3d42;--fill:#414147;--code:#29292c;--acc:#6bb0ff;--accbg:#2467c6;--k:#ff91d2;--s:#8fd6a0;--n:#8cc4ff;--sh:0 10px 34px rgba(0,0,0,.5)}
+.v[data-acc=purple]{--acc:#7d38b5;--accbg:#7d38b5}.v[data-acc=green]{--acc:#1b7340;--accbg:#1b7340}.v[data-acc=graphite]{--acc:#52525a;--accbg:#52525a}
+.v[data-theme=dark][data-acc=purple]{--acc:#cda3ff}.v[data-theme=dark][data-acc=green]{--acc:#6fd596}.v[data-theme=dark][data-acc=graphite]{--acc:#c4c4cc}
+.v button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;box-sizing:border-box}.v :focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+.ib{width:36px;height:32px;border-radius:8px;display:grid;place-items:center;padding:0;flex:none}.ib:hover,.ib[aria-pressed=true],.ib[aria-expanded=true]{background:var(--fill)!important}
+.ib svg,.ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.seg{display:flex;background:var(--fill);border-radius:8px;padding:2px;gap:2px}.seg button{flex:1;padding:5px 11px;border-radius:6px;white-space:nowrap}.seg button[aria-pressed=true]{background:var(--pop);box-shadow:0 1px 3px rgba(0,0,0,.2);font-weight:600}
+.v[data-theme=dark] .seg button[aria-pressed=true]{background:#6a6a72;color:#fff}
+.lab{color:var(--mut);font-size:12px;margin:0 0 7px}.v input[type=range]{width:100%;accent-color:var(--accbg);margin:0;height:24px}
+.scroll{overflow:auto;height:100%;box-sizing:border-box}
+.doc{margin:0 auto;font-size:16px;line-height:1.65;font-family:var(--ui)}.doc[data-font=serif]{font-family:Literata,Georgia,serif}.doc[data-font=book]{font-family:"Source Serif 4",Georgia,serif}
+.doc[data-font=mono]{font-family:"JetBrains Mono",monospace;letter-spacing:-.02em}
+.doc h1{font-size:2.05em;line-height:1.2;letter-spacing:-.018em;margin:0 0 .5em;text-wrap:balance}.doc h2{font-size:1.42em;line-height:1.3;letter-spacing:-.01em;margin:2em 0 .55em}.doc h3{font-size:1.1em;line-height:1.4;margin:1.7em 0 .4em}
+.doc p{margin:0 0 1em;text-wrap:pretty}.doc .lede{font-size:1.14em;line-height:1.55;color:var(--mut)}.doc ol,.doc ul{padding-left:1.5em;margin:0 0 1em}.doc li{margin:.3em 0}
+.doc code{font-family:var(--mono);font-size:.86em;letter-spacing:0;background:var(--code);border-radius:5px;padding:.13em .36em;overflow-wrap:anywhere}
+.doc pre{background:var(--code);border-radius:10px;padding:16px 18px;overflow:auto;margin:0 0 1.2em;line-height:1.6}.doc pre code{background:none;padding:0;white-space:pre;overflow-wrap:normal}.doc i{font-style:normal}.k{color:var(--k)}.s{color:var(--s)}.n{color:var(--n)}.c{color:var(--mut)}
+.tw{overflow-x:auto;margin:0 0 1.3em}.doc table{border-collapse:collapse;width:100%;font-size:.92em;line-height:1.45}.doc th{text-align:left;font-weight:600;color:var(--mut);border-bottom:1px solid var(--mut);padding:7px 14px 7px 0}.doc td{border-bottom:1px solid var(--line);padding:9px 14px 9px 0;vertical-align:top}.doc td code{white-space:nowrap}
+.doc blockquote{margin:0 0 1.2em;padding:14px 18px;background:var(--code);border-radius:10px}.doc blockquote p{margin:0}.doc blockquote code{background:var(--fill)}.doc sup{color:var(--acc);font-weight:600;font-size:.7em;line-height:0;padding-left:1px;font-family:var(--ui)}
+.doc .tasks{list-style:none;padding:0}.tasks li{display:flex;gap:10px;align-items:baseline}.box{flex:none;width:15px;height:15px;box-sizing:border-box;border:1.5px solid var(--mut);border-radius:4px;position:relative;top:2px}.box.on{background:var(--accbg);border-color:var(--accbg)}.box.on:after{content:"";position:absolute;left:3.5px;top:.5px;width:3px;height:7px;border:solid #fff;border-width:0 1.8px 1.8px 0;transform:rotate(42deg)}
+.note{display:none}.foot{border-top:1px solid var(--line);margin-top:2.6em;padding-top:1em;font-size:.86em;color:var(--mut)}
+
+.cap{position:absolute;top:16px;right:20px;display:flex;gap:2px;padding:4px;border-radius:14px;background:var(--pop);border:1px solid var(--line);box-shadow:0 2px 10px rgba(0,0,0,.08);z-index:3}.cap .ib{width:40px;height:36px;border-radius:10px}
+.pop{position:absolute;top:72px;right:20px;width:292px;box-sizing:border-box;padding:18px;border-radius:16px;background:var(--pop);border:1px solid var(--line);box-shadow:var(--sh);z-index:4;display:flex;flex-direction:column;gap:18px}
+.papers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.papers button{padding:0;display:flex;flex-direction:column;gap:5px;align-items:center;font-size:12px}.papers .pp{width:100%;height:44px;border-radius:9px;box-sizing:border-box;border:1px solid var(--line);display:grid;place-items:center;font:600 17px Literata,serif}.papers button[aria-pressed=true] .pp{box-shadow:0 0 0 2px var(--pop),0 0 0 4px var(--acc)}
+.step{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;background:var(--fill);border-radius:10px}.step button{height:44px}.step output{min-width:56px;text-align:center;color:var(--tx)}
+.rail{position:absolute;left:14px;top:50%;transform:translateY(-50%);z-index:2;display:flex;flex-direction:column;padding:8px;border-radius:14px;border:1px solid transparent;max-width:300px}.rail button{display:flex;align-items:center;gap:12px;height:30px;padding:0 8px 0 4px;text-align:left;border-radius:7px}.rail .t{width:16px;height:2px;border-radius:2px;background:var(--mut);opacity:.6;flex:none}.rail button[data-l="3"] .t{width:9px;margin-right:7px}.rail button[aria-current=true] .t{background:var(--acc);opacity:1;height:4px}.rail .x{display:none;white-space:nowrap}.rail button[data-l="3"] .x{color:var(--mut)}.rail button[aria-current=true] .x{color:var(--acc);font-weight:600}
+.rail:hover,.rail:focus-within,.rail[data-open=true]{background:var(--pop);border-color:var(--line);box-shadow:var(--sh)}.rail:hover .x,.rail:focus-within .x,.rail[data-open=true] .x{display:block}.rail button:hover{background:var(--fill)}
+.rd .doc{padding:92px 32px 50vh}.rd .doc h1{font-size:2.3em;font-weight:600}.rd .doc h2,.rd .doc h3{font-weight:600}
+@media(max-width:860px){.rail:not([data-open=true]){display:none}.rd .doc{padding:80px 20px 80px}}
+</style>
+</helmet>
+<div class="v" data-theme="{{theme}}" data-acc="{{acc}}">
+<div class="cap" role="toolbar" aria-label="Công cụ đọc">
+<button class="ib" aria-label="Mục lục" aria-expanded="{{toc}}" onClick="{{toggleToc}}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5h10M7 10h10M7 15h10M3 5h.01M3 10h.01M3 15h.01"></path></svg></button>
+<button class="ib" aria-label="Kiểu chữ và nền" aria-expanded="{{pop}}" onClick="{{togglePop}}" style="font-family: Literata, serif; font-size: 17px; font-weight: 600">Aa</button>
+<button class="ib" aria-label="Đổi sáng tối" onClick="{{flip}}"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"></circle><path d="M10 3v14a7 7 0 0 0 0-14z" fill="currentColor"></path></svg></button>
+</div>
+<sc-if value="{{pop}}" hint-placeholder-val="{{ true }}"><section class="pop" aria-label="Kiểu chữ và nền">
+<div class="papers"><sc-for list="{{papers}}" as="o" hint-placeholder-count="3"><button aria-pressed="{{o.on}}" onClick="{{o.pick}}"><span class="pp" style="background: {{o.b}}; color: {{o.f}}">Aa</span>{{o.label}}</button></sc-for></div>
+<div class="step"><button aria-label="Chữ nhỏ hơn" onClick="{{smaller}}" style="font-size: 14px">A</button><output>{{size}} px</output><button aria-label="Chữ lớn hơn" onClick="{{bigger}}" style="font-size: 22px">A</button></div>
+<div class="seg"><sc-for list="{{fonts}}" as="o" hint-placeholder-count="3"><button aria-pressed="{{o.on}}" onClick="{{o.pick}}">{{o.label}}</button></sc-for></div>
+<div class="seg"><sc-for list="{{widths}}" as="o" hint-placeholder-count="3"><button aria-pressed="{{o.on}}" onClick="{{o.pick}}">{{o.label}}</button></sc-for></div>
+</section></sc-if>
+<nav class="rail" aria-label="Mục lục" data-open="{{tocAttr}}"><sc-for list="{{items}}" as="h" hint-placeholder-count="6"><button data-l="{{h.l}}" aria-label="{{h.t}}" aria-current="{{h.on}}" onClick="{{h.go}}"><span class="t"></span><span class="x">{{h.t}}</span></button></sc-for></nav>
+<main class="scroll rd" ref="{{pane}}" onScroll="{{onScroll}}"><article class="doc" data-font="{{font}}" style="font-size: {{size}}px; max-width: {{width}}px; line-height: {{lh}}">
+<h1>Cấp quyền cho Markdown Viewer</h1>
+<p class="lede">Mới cài xong, extension chưa đọc được trang nào. Bạn bật riêng quyền đọc file trên máy, rồi thêm từng trang web muốn xem.</p>
+<h2 id="s1">Mở file trên máy</h2>
+<ol>
+<li>Mở <code>chrome://extensions</code>.</li>
+<li>Bấm <b>Details</b> ở ô Markdown Viewer.</li>
+<li>Bật <b>Allow access to file URLs</b>.</li>
+</ol>
+<p>Sau đó, mở file <code>.md</code> bằng trình duyệt hoặc kéo file vào một tab.</p>
+<h3 id="s2">Tự tải lại khi file thay đổi</h3>
+<aside class="note"><b>1</b> Chỉ chạy với <code>file:///</code> và các host trỏ về <code>127.0.0.1</code> hoặc <code>::1</code>. Mặc định tắt.</aside>
+<p>Khi bật <code>autoreload</code>, extension gửi một request GET mỗi giây tới file đang mở.<sup>1</sup> Bạn lưu file trong editor, trang tự cập nhật.</p>
+<h2 id="s3">Cho phép từng trang web</h2>
+<p>Dán địa chỉ vào ô Site Access. Dấu <code>*</code> thay cho giao thức hoặc subdomain.</p>
+<div class="tw"><table>
+<thead><tr><th>Mẫu địa chỉ</th><th>Áp dụng cho</th></tr></thead>
+<tbody>
+<tr><td><code>https://raw.githubusercontent.com</code></td><td>Đúng host này, chỉ https</td></tr>
+<tr><td><code>https://*.githubusercontent.com</code></td><td>Mọi subdomain, chỉ https</td></tr>
+<tr><td><code>*://raw.githubusercontent.com</code></td><td>Đúng host này, cả http và https</td></tr>
+<tr><td><code>http://localhost</code></td><td>Mọi cổng trên máy bạn</td></tr>
+<tr><td><code>*://*</code></td><td>Tất cả trang web</td></tr>
+</tbody></table></div>
+<h3 id="s4">Mẫu nào được dùng trước</h3>
+<aside class="note"><b>2</b> Ví dụ: <code>https://raw.githubusercontent.com</code> được chọn trước <code>https://*.githubusercontent.com</code>.</aside>
+<p>Nếu một trang khớp nhiều mẫu, extension dùng mẫu cụ thể nhất.<sup>2</sup> Cách nhận diện file cũng lấy theo mẫu đó.</p>
+<blockquote><p>Chỉ thêm những trang bạn thật sự cần đọc. Mẫu <code>*://*</code> cho phép extension đọc mọi trang bạn mở.</p></blockquote>
+<h2 id="s5">Nhận diện file Markdown</h2>
+<p>Extension xem header <code>content-type</code> trước, sau đó xem đuôi file trong địa chỉ. Bản rút gọn:</p>
+<pre tabindex="0"><code><i class="c">// Match by header first, then by file extension</i>
+<i class="k">const</i> PATH = <i class="s">/\.(md|mkd|mkdn|mdown|markdown)$/i</i>
+
+<i class="k">function</i> <i class="n">isMarkdown</i>(url, contentType) {
+  <i class="k">if</i> (<i class="s">/text\/(x-)?markdown/</i>.<i class="n">test</i>(contentType)) <i class="k">return</i> <i class="k">true</i>
+  <i class="k">return</i> PATH.<i class="n">test</i>(<i class="k">new</i> <i class="n">URL</i>(url).pathname)
+}</code></pre>
+<h2 id="s6">Dùng trên máy khác</h2>
+<aside class="note"><b>3</b> Trang chưa có quyền được tô nổi bật trong phần cài đặt.</aside>
+<p>Danh sách trang được đồng bộ qua tài khoản trình duyệt, nhưng quyền thì không. Trên máy mới, bấm <b>Refresh</b> ở từng trang để cấp lại.<sup>3</sup></p>
+<ul class="tasks">
+<li><span class="box on" aria-hidden="true"></span>Bật quyền đọc file trên máy</li>
+<li><span class="box on" aria-hidden="true"></span>Thêm <code>raw.githubusercontent.com</code></li>
+<li><span class="box" aria-hidden="true"></span>Mở thử một file có bảng và code</li>
+</ul>
+<section class="foot" aria-label="Ghi chú"><ol>
+<li>Chỉ chạy với <code>file:///</code> và các host trỏ về <code>127.0.0.1</code> hoặc <code>::1</code>. Mặc định tắt.</li>
+<li>Ví dụ: <code>https://raw.githubusercontent.com</code> được chọn trước <code>https://*.githubusercontent.com</code>.</li>
+<li>Trang chưa có quyền được tô nổi bật trong phần cài đặt.</li>
+</ol></section>
+</article></main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.defaults = {"mode": "light", "acc": "blue", "font": "serif", "size": 19, "width": 680, "lh": 1.7, "view": "read", "side": true, "insp": true, "toc": false, "pop": false, "num": true, "notes": true};
+    this.state = { ...this.defaults, active: 's1', q: '' };
+    this.setPane = (el) => { this.el = el; };
+    this.redraw = () => this.forceUpdate();
+  }
+  componentDidMount() {
+    this.mq = window.matchMedia('(prefers-color-scheme: dark)');
+    this.mq.addEventListener('change', this.redraw);
+  }
+  componentWillUnmount() { if (this.mq) this.mq.removeEventListener('change', this.redraw); }
+  renderVals() {
+    const s = this.state;
+    const set = (patch) => () => this.setState(patch);
+    const flag = (key) => () => this.setState((p) => ({ [key]: !p[key] }));
+    const opts = (key, rows) => rows.map(([value, label, extra]) => ({ label, on: s[key] === value, pick: set({ [key]: value }), ...extra }));
+    const num = (key) => (e) => this.setState({ [key]: Number(e.target.value) });
+    const theme = s.mode === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : s.mode;
+    const heads = [
+      ['s1', 2, '1', 'Mở file trên máy'], ['s2', 3, '1.1', 'Tự tải lại khi file thay đổi'],
+      ['s3', 2, '2', 'Cho phép từng trang web'], ['s4', 3, '2.1', 'Mẫu nào được dùng trước'],
+      ['s5', 2, '3', 'Nhận diện file Markdown'], ['s6', 2, '4', 'Dùng trên máy khác'],
+    ];
+    const jump = (id) => {
+      const el = this.el && this.el.querySelector('#' + id);
+      if (!el) return;
+      this.el.scrollTop += el.getBoundingClientRect().top - this.el.getBoundingClientRect().top - 28;
+      this.setState({ active: id });
+    };
+    const go = (id) => () => this.setState({ view: 'read', active: id, toc: false }, () => jump(id));
+    const items = heads.filter((h) => h[3].toLowerCase().includes(s.q.trim().toLowerCase()))
+      .map(([id, l, n, t]) => ({ l: String(l), n, t, on: s.active === id, go: go(id) }));
+    const current = heads.find((h) => h[0] === s.active);
+    const onScroll = () => {
+      const el = this.el;
+      if (!el) return;
+      const top = el.getBoundingClientRect().top + 120;
+      let active = 's1';
+      el.querySelectorAll('h2[id],h3[id]').forEach((h) => { if (h.getBoundingClientRect().top <= top) active = h.id; });
+      if (el.scrollTop > 0 && el.scrollTop + el.clientHeight >= el.scrollHeight - 4) active = 's6';
+      if (active !== this.state.active) this.setState({ active });
+    };
+    const dark = theme === 'dark';
+    const order = ['book', 'sans', 'serif'];
+    return {
+      ...s, theme, items, none: items.length === 0, pane: this.setPane, onScroll,
+      here: (s.num ? current[2] + '  ' : '') + current[3],
+      rendered: s.view !== 'raw', isRaw: s.view === 'raw',
+      tocAttr: s.toc ? 'true' : 'false', numAttr: s.num ? 'on' : 'off', notesAttr: s.notes ? 'on' : 'off',
+      flip: set({ mode: dark ? 'light' : 'dark' }), reset: set(this.defaults),
+      toggleSide: flag('side'), toggleInsp: flag('insp'), toggleToc: flag('toc'), togglePop: flag('pop'), toggleNum: flag('num'), toggleNotes: flag('notes'),
+      nextFont: () => this.setState((p) => ({ font: order[(order.indexOf(p.font) + 1) % order.length] })),
+      onQ: (e) => this.setState({ q: e.target.value }), onSize: num('size'), onWidth: num('width'), onLh: num('lh'),
+      smaller: () => this.setState((p) => ({ size: Math.max(14, p.size - 1) })), bigger: () => this.setState((p) => ({ size: Math.min(26, p.size + 1) })),
+      views: opts('view', [['read', 'Đọc'], ['raw', 'Nguồn']]),
+      themes: opts('mode', [['auto', 'Tự động'], ['light', 'Sáng'], ['dark', 'Tối']]),
+      papers: opts('mode', [['auto', 'Tự động', { b: 'linear-gradient(90deg,#fff 50%,#1e1e20 50%)', f: '#7a7a82' }], ['light', 'Trắng', { b: '#ffffff', f: '#1d1d1f' }], ['sepia', 'Ngà', { b: '#f6efdf', f: '#33291c' }], ['dark', 'Tối', { b: '#1e1e20', f: '#e8e8eb' }]]),
+      fonts: opts('font', [['sans', 'Sans'], ['serif', 'Serif'], ['mono', 'Mono']]),
+      widths: opts('width', [[560, 'Hẹp'], [680, 'Vừa'], [840, 'Rộng']]),
+      accs: opts('acc', [['blue', 'Xanh dương', { c: '#0a64d6' }], ['purple', 'Tím', { c: '#7d38b5' }], ['green', 'Xanh lá', { c: '#1b7340' }], ['graphite', 'Xám', { c: '#6a6a72' }]]),
+      raw: "# Cấp quyền cho Markdown Viewer\n\nMới cài xong, extension chưa đọc được trang nào. Bạn bật riêng\nquyền đọc file trên máy, rồi thêm từng trang web muốn xem.\n\n## Mở file trên máy\n\n1. Mở `chrome://extensions`.\n2. Bấm **Details** ở ô Markdown Viewer.\n3. Bật **Allow access to file URLs**.\n\n### Tự tải lại khi file thay đổi\n\nKhi bật `autoreload`, extension gửi một request GET mỗi giây\ntới file đang mở.[^1]\n\n## Cho phép từng trang web\n\n| Mẫu địa chỉ | Áp dụng cho |\n| :- | :- |\n| `http://localhost` | Mọi cổng trên máy bạn |\n| `*://*` | Tất cả trang web |\n",
+    };
+  }
+}
+</script>
+</body>
+</html>

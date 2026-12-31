@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.scratch/
+release/
+.DS_Store
+__pycache__/
+mockups/canvas/project/support.js
+mockups/canvas/project/check.js

@@ -1,0 +1,2 @@
+import * as vega from 'vega'; import {compile} from 'vega-lite'; import {expressionInterpreter} from 'vega-interpreter';
+export async function run(){ const s=compile({data:{values:[{a:'p50',b:28},{a:'p95',b:55},{a:'p99',b:91}]},mark:'bar',encoding:{x:{field:'a',type:'nominal'},y:{field:'b',type:'quantitative'}}}).spec; const v=new vega.View(vega.parse(s,null,{ast:true}),{expr:expressionInterpreter,renderer:'none'}); return {vegalite:await v.toSVG()} }

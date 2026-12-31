@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>Postil: a passage that runs off the page and becomes a margin note</title>
+  <rect x="8" y="8" width="112" height="112" rx="26" fill="#0a64d6"/>
+  <rect x="26" y="24" width="60" height="80" rx="8" fill="#ffffff"/>
+  <g fill="#1d1d1f">
+    <rect x="36" y="36" width="40" height="7" rx="3.500"/>
+    <rect x="36" y="85" width="28" height="7" rx="3.500"/>
+  </g>
+  <!-- Highlight that continues past the page edge as the note -->
+  <path d="M32 53h70a7 7 0 0 1 7 7v8a7 7 0 0 1-7 7H32z" fill="#ffb224"/>
+  <rect x="36" y="60.500" width="40" height="7" rx="3.500" fill="#1d1d1f"/>
+</svg>

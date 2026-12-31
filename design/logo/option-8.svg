@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>Postil: a line of text that rises into an insertion caret under a note</title>
+  <!-- The rim keeps the tile visible on a dark background -->
+  <rect x="9" y="9" width="110" height="110" rx="25" fill="#1d1d1f" stroke="#5f6368" stroke-width="2"/>
+  <path d="M23 90H46L64 63L82 90H105" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="44" y="31" width="40" height="17" rx="5" fill="#ffb224"/>
+</svg>

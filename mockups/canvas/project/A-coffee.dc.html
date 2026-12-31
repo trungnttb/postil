@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>A · Coffee</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&amp;display=swap">
+<style>
+body{margin:0}a{color:#0a64d6}a:hover{color:#084fa9}
+.v{--bg:#fff;--side:#f2f2f4;--bar:#fafafb;--pop:#fff;--tx:#1d1d1f;--mut:#62626a;--line:#dcdce0;--fill:#e7e7eb;--code:#f4f4f6;--acc:#0a64d6;--accbg:#0a64d6;--k:#9b2583;--s:#1b6b38;--n:#0b5cad;--sh:0 10px 34px rgba(0,0,0,.16);--ui:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,"JetBrains Mono",monospace;height:100vh;min-height:480px;box-sizing:border-box;background:var(--bg);color:var(--tx);font:13px/1.4 var(--ui);position:relative;overflow:hidden}
+.v[data-theme=sepia]{--bg:#f6efdf;--side:#ece3cf;--bar:#f1e9d7;--pop:#fbf6ea;--tx:#33291c;--mut:#6b5c45;--line:#dccfb4;--fill:#e6dac0;--code:#ede4d0}
+.v[data-theme=dark]{color-scheme:dark;--bg:#1e1e20;--side:#28282b;--bar:#2a2a2d;--pop:#303034;--tx:#e8e8eb;--mut:#a6a6ae;--line:#3d3d42;--fill:#414147;--code:#29292c;--acc:#6bb0ff;--accbg:#2467c6;--k:#ff91d2;--s:#8fd6a0;--n:#8cc4ff;--sh:0 10px 34px rgba(0,0,0,.5)}
+.v[data-acc=purple]{--acc:#7d38b5;--accbg:#7d38b5}.v[data-acc=green]{--acc:#1b7340;--accbg:#1b7340}.v[data-acc=graphite]{--acc:#52525a;--accbg:#52525a}
+.v[data-theme=dark][data-acc=purple]{--acc:#cda3ff}.v[data-theme=dark][data-acc=green]{--acc:#6fd596}.v[data-theme=dark][data-acc=graphite]{--acc:#c4c4cc}
+.v[data-acc=slate]{--bg:#fbfcfd;--side:#eef1f5;--bar:#f6f8fa;--pop:#ffffff;--tx:#1e293b;--mut:#52607a;--line:#d5dbe4;--fill:#dfe5ec;--code:#f0f3f7;--acc:#475569;--accbg:#475569;--k:#8d1f76;--s:#17602f;--n:#0a5299}
+.v[data-theme=dark][data-acc=slate]{--bg:#171c26;--side:#1f2632;--bar:#212936;--pop:#28313f;--tx:#e2e8f0;--mut:#a3b0c2;--line:#364152;--fill:#384456;--code:#202734;--acc:#a9bcd6;--accbg:#52657f;--on:var(--accbg);--k:#ff9bd6;--s:#97dba8;--n:#94c8ff}
+.v[data-acc=coffee]{--bg:#fbf7f1;--side:#f1e9de;--bar:#f6f0e7;--pop:#fffdf9;--tx:#33261d;--mut:#6a5748;--line:#ddd0c0;--fill:#e7dbcb;--code:#f3ebe0;--acc:#7b4a2b;--accbg:#7b4a2b;--k:#8d1f76;--s:#17602f;--n:#0a5299}
+.v[data-theme=dark][data-acc=coffee]{--bg:#211a16;--side:#2b221d;--bar:#2e2520;--pop:#372c26;--tx:#efe4d8;--mut:#baa595;--line:#453831;--fill:#4b3c34;--code:#2b221d;--acc:#dba97e;--accbg:#8a5a38;--on:var(--accbg);--k:#ff9bd6;--s:#97dba8;--n:#94c8ff}
+.v[data-acc=catppuccin]{--bg:#eff1f5;--side:#e6e9ef;--bar:#e6e9ef;--pop:#f8f9fb;--tx:#4c4f69;--mut:#5c5f77;--line:#ccd0da;--fill:#dce0e8;--code:#e6e9ef;--acc:#7a2be0;--accbg:#8839ef;--k:#8d1f76;--s:#17602f;--n:#0a5299}
+.v[data-theme=dark][data-acc=catppuccin]{--bg:#1e1e2e;--side:#181825;--bar:#181825;--pop:#313244;--tx:#cdd6f4;--mut:#a6adc8;--line:#313244;--fill:#3b3d50;--code:#181825;--acc:#cba6f7;--accbg:#7a4fc0;--on:var(--accbg);--k:#ff9bd6;--s:#97dba8;--n:#94c8ff}
+.v[data-acc=rose]{--bg:#faf4ed;--side:#f2e9e1;--bar:#f6eee6;--pop:#fffaf3;--tx:#575279;--mut:#66627e;--line:#dfdad9;--fill:#e6dedb;--code:#f4ede8;--acc:#a3465f;--accbg:#a3465f;--k:#8d1f76;--s:#17602f;--n:#0a5299}
+.v[data-theme=dark][data-acc=rose]{--bg:#191724;--side:#1f1d2e;--bar:#1f1d2e;--pop:#26233a;--tx:#e0def4;--mut:#a5a1bd;--line:#403d52;--fill:#403d52;--code:#1f1d2e;--acc:#ebbcba;--accbg:#9a4a5f;--on:var(--accbg);--k:#ff9bd6;--s:#97dba8;--n:#94c8ff}
+.v button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;box-sizing:border-box}.v :focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+.ib{width:36px;height:32px;border-radius:8px;display:grid;place-items:center;padding:0;flex:none}.ib:hover,.ib[aria-pressed=true],.ib[aria-expanded=true]{background:var(--fill)!important}
+.ib svg,.ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.seg{display:flex;background:var(--fill);border-radius:8px;padding:2px;gap:2px}.seg button{flex:1;padding:5px 11px;border-radius:6px;white-space:nowrap}.seg button[aria-pressed=true]{background:var(--pop);box-shadow:0 1px 3px rgba(0,0,0,.2);font-weight:600}
+.v[data-theme=dark] .seg button[aria-pressed=true]{background:var(--on,#6a6a72);color:#fff}
+.lab{color:var(--mut);font-size:12px;margin:0 0 7px}.v input[type=range]{width:100%;accent-color:var(--accbg);margin:0;height:24px}
+.scroll{overflow:auto;height:100%;box-sizing:border-box}
+.doc{margin:0 auto;font-size:16px;line-height:1.65;font-family:var(--ui)}.doc[data-font=serif]{font-family:Literata,Georgia,serif}.doc[data-font=book]{font-family:"Source Serif 4",Georgia,serif}
+.doc[data-font=mono]{font-family:"JetBrains Mono",monospace;letter-spacing:-.02em}
+.doc h1{font-size:2.05em;line-height:1.2;letter-spacing:-.018em;margin:0 0 .5em;text-wrap:balance}.doc h2{font-size:1.42em;line-height:1.3;letter-spacing:-.01em;margin:2em 0 .55em}.doc h3{font-size:1.1em;line-height:1.4;margin:1.7em 0 .4em}
+.doc p{margin:0 0 1em;text-wrap:pretty}.doc .lede{font-size:1.14em;line-height:1.55;color:var(--mut)}.doc ol,.doc ul{padding-left:1.5em;margin:0 0 1em}.doc li{margin:.3em 0}
+.doc code{font-family:var(--mono);font-size:.86em;letter-spacing:0;background:var(--code);border-radius:5px;padding:.13em .36em;overflow-wrap:anywhere}
+.doc pre{background:var(--code);border-radius:10px;padding:16px 18px;overflow:auto;margin:0 0 1.2em;line-height:1.6}.doc pre code{background:none;padding:0;white-space:pre;overflow-wrap:normal}.doc i{font-style:normal}.k{color:var(--k)}.s{color:var(--s)}.n{color:var(--n)}.c{color:var(--mut)}
+.tw{overflow-x:auto;margin:0 0 1.3em}.doc table{border-collapse:collapse;width:100%;font-size:.92em;line-height:1.45}.doc th{text-align:left;font-weight:600;color:var(--mut);border-bottom:1px solid var(--mut);padding:7px 14px 7px 0}.doc td{border-bottom:1px solid var(--line);padding:9px 14px 9px 0;vertical-align:top}.doc td code{white-space:nowrap}
+.doc blockquote{margin:0 0 1.2em;padding:14px 18px;background:var(--code);border-radius:10px}.doc blockquote p{margin:0}.doc blockquote code{background:var(--fill)}.doc sup{color:var(--acc);font-weight:600;font-size:.7em;line-height:0;padding-left:1px;font-family:var(--ui)}
+.doc .tasks{list-style:none;padding:0}.tasks li{display:flex;gap:10px;align-items:baseline}.box{flex:none;width:15px;height:15px;box-sizing:border-box;border:1.5px solid var(--mut);border-radius:4px;position:relative;top:2px}.box.on{background:var(--accbg);border-color:var(--accbg)}.box.on:after{content:"";position:absolute;left:3.5px;top:.5px;width:3px;height:7px;border:solid #fff;border-width:0 1.8px 1.8px 0;transform:rotate(42deg)}
+.note{display:none}.foot{border-top:1px solid var(--line);margin-top:2.6em;padding-top:1em;font-size:.86em;color:var(--mut)}
+
+.app{display:grid;grid-template-rows:52px minmax(0,1fr);height:100%}.bar{display:flex;align-items:center;gap:8px;padding:0 12px;background:var(--bar);border-bottom:1px solid var(--line)}
+.panes{display:flex;min-height:0}.side{width:236px;flex:none;background:var(--side);border-right:1px solid var(--line);padding:12px 10px;box-sizing:border-box;display:flex;flex-direction:column;gap:10px;overflow:auto}.insp{width:252px;flex:none;background:var(--side);border-left:1px solid var(--line);padding:18px 16px;box-sizing:border-box;display:flex;flex-direction:column;gap:20px;overflow:auto}
+.find{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:6px 10px;width:100%;box-sizing:border-box}.find::placeholder{color:var(--mut);opacity:1}
+.ol{display:flex;flex-direction:column;gap:1px}.ol button{text-align:left;padding:6px 10px;border-radius:7px;line-height:1.35}.ol button:hover{background:var(--fill)}.ol button[data-l="3"]{padding-left:26px;color:var(--mut)}.ol button[aria-current=true]{background:var(--accbg);color:#fff}
+.sw{display:flex;gap:4px;margin-left:-6px}.sw button{width:36px;height:36px;border-radius:50%;padding:0;display:grid;place-items:center}.sw span{width:20px;height:20px;border-radius:50%;box-sizing:border-box}.sw button[aria-pressed=true] span{box-shadow:0 0 0 2px var(--side),0 0 0 4px var(--tx)}
+.main{flex:1;min-width:0}.main .doc{padding:44px 40px 50vh;box-sizing:content-box}.raw{margin:0;padding:36px 40px;font:13.5px/1.7 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:1000px){.insp{position:absolute;right:0;top:52px;bottom:0;box-shadow:var(--sh)}}@media(max-width:700px){.side{display:none}.main .doc{padding:28px 20px 60px}.path{display:none}}
+.insp{gap:18px}.sw2{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:4px 0;min-height:32px}.sw2 .tx{flex:1}.sw2 .tr{width:34px;height:20px;border-radius:10px;background:var(--mut);position:relative;flex:none}.sw2 .tr:after{content:"";position:absolute;width:16px;height:16px;left:2px;top:2px;border-radius:50%;background:#fff}.sw2[aria-checked=true] .tr{background:var(--accbg)}.sw2[aria-checked=true] .tr:after{left:16px}
+.css{width:100%;box-sizing:border-box;height:62px;resize:vertical;font:12px/1.5 var(--mono);color:var(--tx);background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:7px 9px}.css::placeholder{color:var(--mut);opacity:1}
+.next{display:flex;align-items:center;gap:7px;height:32px;padding:0 11px;border-radius:8px;white-space:nowrap}.next:hover{background:var(--fill)}.dot{width:7px;height:7px;border-radius:50%;background:var(--ch);flex:none}.ol button{display:flex;align-items:center;gap:8px}.ol .dot{margin-left:auto}.ol [aria-current=true] .dot{background:#fff}
+.v{--ch:#b35900;--wbg:#fdf1e0;--wtx:#8a4300}.v[data-theme=dark]{--ch:#ffb454;--wbg:#3a2e1c;--wtx:#ffc67d}
+.main{container-type:inline-size}.chg{position:relative}.doc[data-chg=on] .chg:before{content:"";position:absolute;left:-20px;top:3px;bottom:3px;width:4px;border-radius:2px;background:var(--ch)}
+.doc .art{line-height:1.3;font-size:12.5px}.doc .art code{font-size:12.5px;white-space:pre}.codebox{position:relative}.copy{position:absolute;right:8px;top:8px;z-index:1;font-size:12px!important;padding:5px 10px;border-radius:7px;background:var(--pop)!important;border:1px solid var(--line)!important}.codebox pre{padding-top:44px}.doc[data-wrap=on] .codebox code{white-space:pre-wrap;overflow-wrap:anywhere}.doc[data-breaks=on] p{white-space:pre-line}
+.alert{background:var(--wbg);border-radius:10px;padding:13px 18px;margin:0 0 1.3em}.doc .alert p{margin:0}.doc .alert .at{display:flex;gap:7px;align-items:center;font-weight:600;color:var(--wtx);margin-bottom:3px}
+.nw{position:relative}.doc[data-notes=on] .foot{display:none}.doc[data-notes=on] .note{display:block;font:13px/1.5 var(--ui);color:var(--mut);background:var(--code);border-radius:8px;padding:9px 13px;margin:-.4em 0 1.2em}.note b{color:var(--acc);margin-right:4px}
+@container(min-width:1010px){.main .doc[data-notes=on]{padding-right:290px}.doc[data-notes=on] .note{position:absolute;left:calc(100% + 32px);top:4px;width:216px;margin:0;padding:0;background:none}}
+.doc[data-num=on]{counter-reset:a}.doc[data-num=on] h2{counter-increment:a;counter-reset:b}.doc[data-num=on] h3{counter-increment:b}.doc[data-num=on] h2:before{content:counter(a) ".";color:var(--mut);font-weight:400;margin-right:.5em}.doc[data-num=on] h3:before{content:counter(a) "." counter(b);color:var(--mut);font-weight:400;margin-right:.5em}
+.rail{position:absolute;left:8px;top:50%;transform:translateY(-50%);z-index:2;display:flex;flex-direction:column;padding:8px;border-radius:14px;border:1px solid transparent}.rail button{display:flex;align-items:center;gap:12px;height:30px;padding:0 8px 0 4px;text-align:left;border-radius:7px}.rail .t{width:16px;height:3px;border-radius:2px;background:var(--mut);flex:none}.rail button[data-l="3"] .t{width:9px;margin-right:7px}.rail button[aria-current=true] .t{background:var(--acc);height:5px}.rail .x{display:none;white-space:nowrap}.rail:hover,.rail:focus-within{background:var(--pop);border-color:var(--line);box-shadow:var(--sh)}.rail:hover .x,.rail:focus-within .x{display:block}.rail button:hover{background:var(--fill)}
+::highlight(notes){background-color:#ffe08a;color:#1d1d1f}
+.panes>.addn{position:absolute;z-index:5;transform:translate(-50%,-100%);display:flex;align-items:center;gap:7px;padding:8px 13px;border-radius:9px;background:var(--accbg);color:#fff;font-weight:600;box-shadow:var(--sh);white-space:nowrap}
+.ctx{position:absolute;z-index:6;min-width:172px;padding:5px;border-radius:9px;background:var(--pop);border:1px solid var(--line);box-shadow:var(--sh);display:flex;flex-direction:column}.ctx button{text-align:left;padding:6px 10px;border-radius:5px}.ctx button:hover,.ctx button:focus-visible{background:var(--accbg)!important;color:#fff!important}
+.tabs button{padding:5px 4px!important}.card{padding:11px 12px;border-radius:9px;background:var(--bg);border:1px solid var(--line);display:flex;flex-direction:column;gap:7px}.q{text-align:left;padding:0;color:var(--mut)!important;font-size:12px!important;line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.q:hover{color:var(--acc)!important}
+.card p{margin:0;font-size:13.5px;line-height:1.45;overflow-wrap:anywhere}.acts{display:flex;gap:4px;margin:0 -8px -5px}.acts button{padding:5px 8px;border-radius:6px;color:var(--mut);font-size:12px}.acts button:hover{background:var(--fill);color:var(--tx)}
+.main-b{padding:9px 12px!important;border-radius:8px;background:var(--accbg)!important;color:#fff!important;font-weight:600!important}.sub-b{padding:9px 12px!important;border-radius:8px;background:var(--fill)!important}.v .main-b:disabled{background:var(--fill)!important;color:var(--mut)!important;cursor:default}
+.v[data-den=compact] .app{grid-template-rows:38px minmax(0,1fr)}.v[data-den=compact] .path{display:none}.v[data-den=compact] .ib{height:28px;width:32px}.v[data-den=compact] .bar .seg button{padding:3px 9px}.v[data-den=compact] .next{height:28px}
+.v[data-den=compact] .side{width:192px;padding:8px 6px;gap:6px;font-size:12.5px}.v[data-den=compact] .find{padding:4px 8px}.v[data-den=compact] .ol button{padding:3px 8px}.v[data-den=compact] .ol button[data-l="3"]{padding-left:20px}
+.v[data-den=compact] .main .doc{padding:20px 32px 50vh}.v[data-den=compact] .doc h1{font-size:1.6em;margin-bottom:.3em}.v[data-den=compact] .doc h2{font-size:1.22em;margin:1.15em 0 .3em}.v[data-den=compact] .doc h3{font-size:1.04em;margin:.9em 0 .2em}.v[data-den=compact] .doc .lede{font-size:1em}.v[data-den=compact] .doc p,.v[data-den=compact] .doc ul,.v[data-den=compact] .doc ol{margin-bottom:.55em}.v[data-den=compact] .doc li{margin:.1em 0}
+.v[data-den=compact] .doc pre{padding:9px 12px;margin-bottom:.8em;line-height:1.45;border-radius:7px}.v[data-den=compact] .doc .art{line-height:1.25}.v[data-den=compact] .codebox .copy{top:5px;right:5px;padding:2px 8px}.v[data-den=compact] .codebox pre{padding-top:34px}.v[data-den=compact] .doc td{padding:4px 12px 4px 0}.v[data-den=compact] .doc th{padding:3px 12px 3px 0}.v[data-den=compact] .alert{padding:8px 12px;margin-bottom:.8em}.v[data-den=compact] .tw{margin-bottom:.8em}
+.fig{margin:0 0 1.5em;border-radius:10px;background:var(--code);overflow:hidden}.figbar{display:flex;align-items:center;gap:4px;padding:6px 8px 0 16px;font:12px/1.4 var(--ui);color:var(--mut)}.figbar b{font-weight:600;flex:1}.figbar button{padding:5px 9px;border-radius:6px;color:var(--tx)}.figbar button:hover{background:var(--fill)}.figpic{display:flex;justify-content:center;padding:10px 16px 18px}.figpic img{max-width:100%;height:auto;display:block}.doc .fig pre{margin:0;background:none}
+.figerr{padding:8px 16px 0;color:var(--wtx);font:13px/1.5 var(--ui)}.doc .fig .bad{background:var(--wbg);color:var(--wtx);border-radius:3px;padding:1px 2px}
+.zoom{position:absolute;inset:0;z-index:9;background:var(--bg);display:grid;grid-template-rows:52px minmax(0,1fr)}.zoom .hold{overflow:auto;display:grid;place-items:center;padding:24px}.zoom img{max-width:none}
+.card .ch{display:flex;align-items:flex-start;gap:1px;margin:-4px -6px -3px 0}.card .ch b{flex:1;min-width:0;font-weight:600;font-size:12px;line-height:1.4;padding:5px 6px 0 0;overflow-wrap:anywhere}
+.mini{width:26px;height:26px;padding:0;flex:none;display:grid;place-items:center;border-radius:6px;color:var(--mut)!important}.mini:hover{background:var(--fill)!important;color:var(--tx)!important}.mini svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}.mini[data-ok=true]{color:var(--acc)!important}
+.panes{position:relative}.rz{position:absolute;top:0;bottom:0;width:10px;z-index:4;cursor:col-resize;touch-action:none;user-select:none;-webkit-user-select:none}.v .rz:focus-visible{outline:none}.rz:before,.rz:after{content:"";position:absolute;background:var(--acc);opacity:0;transition:opacity .12s}.rz:before{left:4px;top:0;bottom:0;width:2px}.rz:after{left:2px;top:50%;width:6px;height:40px;margin-top:-20px;border-radius:3px}
+.rz:hover:before,.rz:hover:after,.rz:focus-visible:before,.rz:focus-visible:after,.rz[data-on=true]:before,.rz[data-on=true]:after{opacity:1}.rz[data-go=right]{cursor:e-resize}.rz[data-go=left]{cursor:w-resize}.v[data-drag=on],.v[data-drag=on] *{user-select:none;-webkit-user-select:none;cursor:inherit}.v[data-drag=on]{cursor:col-resize}
+@media(max-width:1000px){.panes>.insp{top:0}}@media(max-width:700px){.rz[data-side=side]{display:none}}@media(prefers-reduced-motion:reduce){.rz:before,.rz:after{transition:none}}
+.sw{gap:2px;margin-left:-4px;flex-wrap:wrap}.sw button{width:29px;height:32px}.sw span{border:1px solid var(--line)}
+.fold{display:flex;align-items:center;text-align:left;padding:5px 0!important;font-weight:600!important}.fold[aria-expanded=true] svg{transform:rotate(180deg)}.ptx{font:13px/1.5 var(--ui);height:96px}
+@media(max-width:700px){.next .w{display:none}}
+</style>
+</helmet>
+<div class="v" data-theme="{{theme}}" data-acc="{{acc}}" data-den="{{den}}" data-drag="{{dragging}}">
+<div class="app">
+<header class="bar">
+<button class="ib" aria-label="Ẩn hoặc hiện mục lục" aria-pressed="{{side}}" onClick="{{toggleSide}}"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="4" width="15" height="12" rx="2.5"></rect><path d="M8 4v12"></path></svg></button>
+<div style="min-width: 0; flex: 1; padding-left: 4px"><div style="font-weight: 600; font-size: 14px">ke-hoach-session.md</div><div class="path" style="color: var(--mut); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">file:///Users/me/docs/ke-hoach-session.md</div></div>
+<sc-if value="{{mark}}" hint-placeholder-val="{{ true }}"><button class="next" aria-label="Tới chỗ vừa đổi tiếp theo" onClick="{{nextChange}}"><span class="dot"></span><span class="w">3 chỗ vừa đổi</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" style="width: 13px; height: 13px"><path d="M5 8l5 5 5-5"></path></svg></button></sc-if>
+<div class="seg" role="group" aria-label="Chế độ xem"><sc-for list="{{views}}" as="o" hint-placeholder-count="2"><button aria-pressed="{{o.on}}" onClick="{{o.pick}}">{{o.label}}</button></sc-for></div>
+<button class="ib" aria-label="Đổi sáng tối" onClick="{{flip}}"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"></circle><path d="M10 3v14a7 7 0 0 0 0-14z" fill="currentColor"></path></svg></button>
+<button class="ib" aria-label="Ẩn hoặc hiện tuỳ chỉnh" aria-pressed="{{insp}}" onClick="{{toggleInsp}}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h6M13 6h4M3 14h3M10 14h7"></path><circle cx="11" cy="6" r="2"></circle><circle cx="8" cy="14" r="2"></circle></svg></button>
+</header>
+<div class="panes" style="position: relative">
+<sc-if value="{{showAdd}}" hint-placeholder-val="{{ false }}"><button class="addn" style="left: {{selX}}px; top: {{selY}}px" onClick="{{startNote}}">Ghi chú cho AI</button></sc-if>
+<sc-if value="{{showMenu}}" hint-placeholder-val="{{ false }}"><div class="ctx" role="menu" aria-label="Menu đoạn đang chọn" style="left: {{menuX}}px; top: {{menuY}}px"><button role="menuitem" onClick="{{startNote}}">Ghi chú cho AI</button><button role="menuitem" onClick="{{copySel}}">Sao chép</button></div></sc-if>
+<sc-if value="{{showRail}}" hint-placeholder-val="{{ false }}"><nav class="rail" aria-label="Mục lục thu gọn"><sc-for list="{{items}}" as="h" hint-placeholder-count="7"><button data-l="{{h.l}}" aria-label="{{h.t}}" aria-current="{{h.on}}" onClick="{{h.go}}"><span class="t"></span><span class="x">{{h.t}}</span></button></sc-for></nav></sc-if>
+<sc-if value="{{showSide}}" hint-placeholder-val="{{ true }}"><nav class="side" aria-label="Mục lục" style="width: {{rz.side.w}}px">
+<input class="find" type="search" aria-label="Lọc mục lục" placeholder="Lọc mục lục" value="{{q}}" onInput="{{onQ}}">
+<div class="ol"><sc-for list="{{items}}" as="h" hint-placeholder-count="6"><button data-l="{{h.l}}" aria-current="{{h.on}}" onClick="{{h.go}}">{{h.t}}<sc-if value="{{h.dot}}" hint-placeholder-val="{{ false }}"><span class="dot" role="img" aria-label="Có chỗ vừa đổi"></span></sc-if></button></sc-for></div>
+<sc-if value="{{none}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 0 10px; color: var(--mut)">Không có mục nào khớp.</p></sc-if>
+</nav></sc-if>
+<main class="main scroll" ref="{{pane}}" onScroll="{{onScroll}}" onMouseUp="{{onPick}}" onKeyUp="{{onPick}}" onContextMenu="{{onMenu}}">
+<sc-if value="{{rendered}}" hint-placeholder-val="{{ true }}"><article class="doc" data-font="{{font}}" data-chg="{{a.mark}}" data-wrap="{{a.wrap}}" data-breaks="{{a.breaks}}" data-notes="{{a.notes}}" data-num="{{a.num}}" style="font-size: {{size}}px; max-width: {{width}}px; line-height: {{lh}}">
+<h1>Chuyển đăng nhập từ JWT sang session cookie</h1>
+<p class="lede">Kế hoạch cho dịch vụ web. Người dùng đang đăng nhập không bị đăng xuất khi chuyển.</p>
+<h2 id="s1">Mục tiêu</h2>
+<ul>
+<li>Khoá một tài khoản là phiên của tài khoản đó mất hiệu lực ngay.</li>
+<li>Không còn lưu token trong <code>localStorage</code>.</li>
+<li>API cho app di động giữ nguyên.</li>
+</ul>
+<h2 id="s2">Hiện trạng</h2>
+<div class="nw"><p>Trình duyệt giữ JWT và tự gửi kèm mỗi request. Server chỉ kiểm tra chữ ký, nên không thu hồi được token trước khi hết hạn.<sup>1</sup></p>
+<aside class="note"><b>1</b> Muốn thu hồi thì phải lưu thêm danh sách token bị chặn, tức là vẫn cần tra cứu ở mỗi request.</aside></div>
+<pre class="art" tabindex="0"><code>+-----------+   Bearer JWT    +---------+   user_id   +------------+
+|  Browser  | --------------&gt; |   API   | ----------&gt; |  Postgres  |
++-----------+                 +---------+             +------------+
+      |                            |
+      +-- localStorage             +-- verify signature only</code></pre>
+<h2 id="s3">Các bước</h2>
+<h3 id="s4">Đổi API đăng nhập</h3>
+<p class="chg">Khi đăng nhập thành công, server tạo một dòng trong bảng <code>sessions</code> và trả về cookie. Cookie có <code>HttpOnly</code>, nên JavaScript trên trang không đọc được.</p>
+<div class="codebox"><button class="copy" onClick="{{copy}}">{{copyLabel}}</button><pre tabindex="0"><code><i class="k">const</i> session = <i class="k">await</i> db.sessions.<i class="n">create</i>({ userId: user.id, expiresAt: <i class="n">addDays</i>(<i class="k">new</i> <i class="n">Date</i>(), <i class="s">30</i>), userAgent: req.headers[<i class="s">'user-agent'</i>] })
+
+res.<i class="n">cookie</i>(<i class="s">'sid'</i>, session.id, { httpOnly: <i class="k">true</i>, secure: <i class="k">true</i>, sameSite: <i class="s">'lax'</i> })</code></pre></div>
+<div class="alert warn chg"><p class="at"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3.2 17.6 16.5H2.4zM10 8.2v3.6M10 14.2h.01"></path></svg>Cảnh báo</p><p>Bật bảo vệ CSRF trước khi bật cookie. Trình duyệt tự gửi cookie, kể cả khi request đến từ trang khác.</p></div>
+<h3 id="s5">Giữ đăng nhập cho người dùng cũ</h3>
+<div class="nw"><p>Trong 14 ngày, API nhận cả JWT lẫn cookie. Request nào còn dùng JWT thì được cấp cookie mới.<sup>2</sup></p>
+<aside class="note"><b>2</b> 14 ngày là thời hạn của JWT hiện tại. Sau mốc này không còn token cũ nào hợp lệ.</aside></div>
+<p>Thứ tự triển khai:
+Bật ghi cookie ở server.
+Phát hành bản web mới.
+Tắt nhận JWT từ web.</p>
+<h2 id="s6">Rủi ro</h2>
+<div class="tw"><table>
+<thead><tr><th>Rủi ro</th><th>Dấu hiệu</th><th>Cách xử lý</th></tr></thead>
+<tbody>
+<tr><td>Thêm truy vấn ở mỗi request</td><td>Thời gian phản hồi tăng</td><td>Đánh index cho <code>sessions.id</code></td></tr>
+<tr><td>Subdomain không nhận cookie</td><td>Lỗi 401 ở trang quản trị</td><td>Đặt <code>Domain</code> cho cookie</td></tr>
+<tr><td>Bảng sessions lớn dần</td><td>Nhiều dòng đã hết hạn</td><td>Xoá phiên hết hạn mỗi đêm</td></tr>
+</tbody></table></div>
+<h2 id="s7">Kiểm tra trước khi xong</h2>
+<ul class="tasks chg">
+<li><span class="box on" aria-hidden="true"></span>Đăng nhập mới tạo đúng một phiên</li>
+<li><span class="box on" aria-hidden="true"></span>Khoá tài khoản thì request kế tiếp trả về 401</li>
+<li><span class="box" aria-hidden="true"></span>Người đang dùng JWT không bị đăng xuất</li>
+</ul>
+<section class="foot" aria-label="Chú thích"><ol>
+<li>Muốn thu hồi thì phải lưu thêm danh sách token bị chặn, tức là vẫn cần tra cứu ở mỗi request.</li>
+<li>14 ngày là thời hạn của JWT hiện tại. Sau mốc này không còn token cũ nào hợp lệ.</li>
+</ol></section>
+</article></sc-if>
+<sc-if value="{{isRaw}}" hint-placeholder-val="{{ false }}"><pre class="raw">{{raw}}</pre></sc-if>
+</main>
+<sc-if value="{{insp}}" hint-placeholder-val="{{ true }}"><aside class="insp" aria-label="Tuỳ chỉnh" style="width: {{rz.insp.w}}px">
+<div class="seg tabs" role="group" aria-label="Nhóm tuỳ chỉnh"><sc-for list="{{tabs}}" as="o" hint-placeholder-count="2"><button aria-pressed="{{o.on}}" onClick="{{o.pick}}">{{o.label}}</button></sc-for></div>
+<sc-if value="{{tabLook}}" hint-placeholder-val="{{ true }}"><div><p class="lab">Mục lục</p><div class="seg"><sc-for list="{{layouts}}" as="o" hint-placeholder-count="2"><button aria-pressed="{{o.on}}" onClick="{{o.pick}}">{{o.label}}</button></sc-for></div></div>
+<div><p class="lab">Mật độ</p><div class="seg"><sc-for list="{{dens}}" as="o" hint-placeholder-count="2"><button aria-pressed="{{o.on}}" onClick="{{o.pick}}">{{o.label}}</button></sc-for></div></div>
+<div><p class="lab">Chế độ màu</p><div class="seg"><sc-for list="{{themes}}" as="o" hint-placeholder-count="3"><button aria-pressed="{{o.on}}" onClick="{{o.pick}}">{{o.label}}</button></sc-for></div></div>
+<div><p class="lab" style="display: flex; justify-content: space-between"><span>Màu</span><span>{{accName}}</span></p><div class="sw"><sc-for list="{{accs}}" as="o" hint-placeholder-count="4"><button title="{{o.label}}" aria-label="{{o.label}}" aria-pressed="{{o.on}}" onClick="{{o.pick}}"><span style="background: {{o.c}}"></span></button></sc-for></div></div>
+<div><p class="lab">Phông chữ</p><div class="seg"><sc-for list="{{fonts}}" as="o" hint-placeholder-count="3"><button aria-pressed="{{o.on}}" onClick="{{o.pick}}">{{o.label}}</button></sc-for></div></div>
+<label><span class="lab" style="display: flex; justify-content: space-between"><span>Cỡ chữ</span><span>{{size}} px</span></span><input type="range" min="13" max="22" step="1" value="{{size}}" onInput="{{onSize}}"></label>
+<label><span class="lab" style="display: flex; justify-content: space-between"><span>Độ rộng cột</span><span>{{width}} px</span></span><input type="range" min="520" max="960" step="20" value="{{width}}" onInput="{{onWidth}}"></label>
+<label><span class="lab" style="display: flex; justify-content: space-between"><span>Giãn dòng</span><span>{{lh}}</span></span><input type="range" min="1.4" max="2" step="0.05" value="{{lh}}" onInput="{{onLh}}"></label>
+<label><span class="lab" style="display: block">CSS riêng, đè lên giao diện</span><textarea class="css" spellcheck="false" placeholder=".doc h2 { color: teal }" value="{{css}}" onInput="{{onCss}}"></textarea></label>
+</sc-if>
+<sc-if value="{{tabContent}}" hint-placeholder-val="{{ false }}"><div><sc-for list="{{switches}}" as="o" hint-placeholder-count="3"><button class="sw2" role="switch" aria-checked="{{o.on}}" onClick="{{o.flip}}"><span class="tx">{{o.label}}</span><span class="tr"></span></button></sc-for></div>
+<div><p class="lab">Dòng code dài</p><div class="seg"><sc-for list="{{wraps}}" as="o" hint-placeholder-count="2"><button aria-pressed="{{o.on}}" onClick="{{o.pick}}">{{o.label}}</button></sc-for></div></div>
+<div><p class="lab">Chú thích [^1]</p><div class="seg"><sc-for list="{{noteOpts}}" as="o" hint-placeholder-count="2"><button aria-pressed="{{o.on}}" onClick="{{o.pick}}">{{o.label}}</button></sc-for></div></div>
+<div><p class="lab">Xuống dòng trong đoạn</p><div class="seg"><sc-for list="{{breakOpts}}" as="o" hint-placeholder-count="2"><button aria-pressed="{{o.on}}" onClick="{{o.pick}}">{{o.label}}</button></sc-for></div></div>
+<div><p class="lab">Mục lục hiện đến</p><div class="seg"><sc-for list="{{depths}}" as="o" hint-placeholder-count="2"><button aria-pressed="{{o.on}}" onClick="{{o.pick}}">{{o.label}}</button></sc-for></div></div>
+</sc-if>
+<sc-if value="{{tabNotes}}" hint-placeholder-val="{{ false }}">
+<sc-if value="{{composing}}" hint-placeholder-val="{{ false }}"><div class="card"><div class="q" style="cursor: default">{{pickQuote}}</div>
+<textarea class="css" style="font-family: var(--ui); font-size: 13.5px; height: 84px" aria-label="Nội dung ghi chú" placeholder="Bạn muốn AI sửa gì ở đoạn này?" ref="{{focusBox}}" value="{{draft}}" onInput="{{onDraft}}"></textarea>
+<div style="display: flex; gap: 8px"><button class="main-b" style="flex: 1" onClick="{{saveNote}}">Lưu</button><button class="sub-b" onClick="{{cancelNote}}">Huỷ</button></div></div></sc-if>
+<sc-if value="{{noNotes}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; color: var(--mut); line-height: 1.5">Chưa có ghi chú. Bôi đen một đoạn rồi bấm Ghi chú cho AI, hoặc bấm chuột phải.</p></sc-if>
+<sc-for list="{{noteList}}" as="n" hint-placeholder-count="2"><div class="card"><div class="ch"><b>{{n.sec}}</b><button class="mini" data-ok="{{n.ok}}" title="{{n.copyLabel}}" aria-label="{{n.copyLabel}}" onClick="{{n.copy}}"><sc-if value="{{n.ok}}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"></path></svg></sc-if><sc-if value="{{n.idle}}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.8"></rect><path d="M10.5 5.5V4.3a1.8 1.8 0 0 0-1.8-1.8H4.3a1.8 1.8 0 0 0-1.8 1.8v4.4a1.8 1.8 0 0 0 1.8 1.8h1.2"></path></svg></sc-if></button><button class="mini" title="Sửa ghi chú" aria-label="Sửa ghi chú" onClick="{{n.edit}}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13l.6-2.8 7.3-7.3a1.55 1.55 0 0 1 2.2 2.2l-7.3 7.3z"></path></svg></button><button class="mini" title="Xoá ghi chú" aria-label="Xoá ghi chú" onClick="{{n.del}}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.8 4.5h10.4M6.2 4.3V2.8h3.6v1.5M4.2 4.5l.6 8.7h6.4l.6-8.7"></path></svg></button></div><button class="q" aria-label="Tới đoạn được ghi chú" onClick="{{n.go}}">{{n.quote}}</button><p>{{n.text}}</p></div></sc-for>
+<sc-if value="{{hasNotes}}" hint-placeholder-val="{{ true }}"><button class="main-b" onClick="{{copyPrompt}}">{{promptLabel}}</button></sc-if>
+<sc-if value="{{showPrompt}}" hint-placeholder-val="{{ false }}"><label><span class="lab" style="display: block">Trình duyệt chặn sao chép. Chọn hết rồi chép bằng tay:</span><textarea class="css" style="height: 170px" readonly="{{ true }}" value="{{prompt}}"></textarea></label></sc-if>
+<div style="border-top: 1px solid var(--line); padding-top: 10px; display: flex; flex-direction: column; gap: 12px"><button class="fold" aria-expanded="{{setupAttr}}" onClick="{{toggleSetup}}"><span style="flex: 1">Cài đặt prompt</span><svg class="ico" style="width: 14px; height: 14px" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.2l4 4 4-4"></path></svg></button>
+<sc-if value="{{setup}}" hint-placeholder-val="{{ false }}"><label><span class="lab" style="display: block">Mở đầu prompt</span><textarea class="css ptx" value="{{pre}}" onInput="{{onPre}}"></textarea></label>
+<label><span class="lab" style="display: block">Kết thúc prompt</span><textarea class="css ptx" style="height: 150px" value="{{suf}}" onInput="{{onSuf}}"></textarea></label>
+<p class="lab" style="margin: 0; line-height: 1.5">Viết &#123;file&#125; ở chỗ muốn chèn đường dẫn file. Để trống ô nào thì prompt bỏ phần đó.</p>
+<label><span class="lab" style="display: block">Xem trước prompt</span><textarea class="css" style="height: 190px; background: var(--code)" readonly="{{ true }}" value="{{preview}}"></textarea></label>
+<button class="sub-b" onClick="{{samplePrompt}}">Dùng lại câu mẫu</button></sc-if></div>
+</sc-if>
+<sc-if value="{{notLook}}" hint-placeholder-val="{{ true }}"><button onClick="{{reset}}" style="padding: 8px 12px; border-radius: 8px; background: var(--fill)">Về mặc định</button></sc-if>
+</aside></sc-if>
+<sc-if value="{{showSide}}" hint-placeholder-val="{{ true }}"><div class="rz" data-side="side" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Độ rộng mục lục" aria-valuemin="{{rz.side.min}}" aria-valuemax="{{rz.side.max}}" aria-valuenow="{{rz.side.w}}" data-on="{{rz.side.on}}" data-go="{{rz.side.go}}" style="left: {{rz.side.at}}px" onPointerDown="{{rz.side.down}}" onKeyDown="{{rz.side.key}}"></div></sc-if>
+<sc-if value="{{insp}}" hint-placeholder-val="{{ true }}"><div class="rz" data-side="insp" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Độ rộng bảng bên phải" aria-valuemin="{{rz.insp.min}}" aria-valuemax="{{rz.insp.max}}" aria-valuenow="{{rz.insp.w}}" data-on="{{rz.insp.on}}" data-go="{{rz.insp.go}}" style="right: {{rz.insp.at}}px" onPointerDown="{{rz.insp.down}}" onKeyDown="{{rz.insp.key}}"></div></sc-if>
+
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.defaults = {"mode": "light", "acc": "coffee", "font": "sans", "size": 16, "width": 680, "lh": 1.65, "view": "read", "side": true, "insp": true, "toc": false, "pop": false, "num": false, "notes": false, "mark": true, "reload": true, "wrap": false, "breaks": false, "depth": 3, "layout": "three", "tab": "look", "copied": "", "css": "", "list": [], "sel": null, "menu": null, "pick": null, "draft": "", "editing": null, "showPrompt": false, "promptMsg": "", "copiedId": null, "only": null, "den": "roomy", "sideW": 0, "inspW": 0, "drag": "", "pre": "Đọc file {file} rồi xử lý phần ghi chú dưới đây. Mỗi ghi chú có đoạn trích để tìm đúng chỗ và yêu cầu của tôi.", "suf": "Ghi chú là yêu cầu sửa thì sửa thẳng vào file, chỉ ở những chỗ liên quan, phần còn lại giữ nguyên. Ghi chú là câu hỏi thì trả lời, không sửa file. Không tìm thấy đoạn trích thì báo lại cho tôi, đừng đoán.\n\nXong thì tóm tắt mỗi ghi chú một dòng: đã sửa gì hoặc trả lời gì.", "setup": false};
+    this.state = { ...this.defaults, active: 's1', q: '' };
+    this.setPane = (el) => { this.el = el; };
+    this.redraw = () => this.forceUpdate();
+    this.focusBox = (el) => { if (el) el.focus({ preventScroll: true }); };
+  }
+  componentDidMount() {
+    this.mq = window.matchMedia('(prefers-color-scheme: dark)');
+    this.mq.addEventListener('change', this.redraw);
+    this.paintNotes();
+  }
+  componentWillUnmount() { if (this.stopDrag) this.stopDrag(); if (this.mq) this.mq.removeEventListener('change', this.redraw); }
+  // Quotes are Markdown themselves, so notes are delimited with tags that cannot be confused with headings or blockquotes.
+  promptText(list) {
+    const notes = list.map((n, i) => '<note index="' + (i + 1) + '">\n<section>' + n.sec + '</section>\n<quote>\n' + n.quote + '\n</quote>\n<request>\n' + n.text + '\n</request>\n</note>').join('\n');
+    const fill = (t) => t.split('{file}').join('/Users/me/docs/ke-hoach-session.md').trim();
+    return [fill(this.state.pre), '<notes>\n' + notes + '\n</notes>', fill(this.state.suf)].filter(Boolean).join('\n\n');
+  }
+  copyNotes(list, id) {
+    const done = (ok) => {
+      this.setState({ copiedId: id, promptMsg: ok ? 'Đã chép' : 'Bị chặn', showPrompt: !ok, only: id === 'all' ? null : id });
+      setTimeout(() => this.setState({ copiedId: null }), 1800);
+    };
+    try { navigator.clipboard.writeText(this.promptText(list)).then(() => done(true), () => done(false)); } catch (err) { done(false); }
+  }
+  // Notes are anchored by quoted text, so they survive a re-render or a file reload.
+  locate(quote) {
+    const doc = this.el && this.el.querySelector('.doc');
+    if (!doc) return null;
+    const map = []; let flat = '';
+    const walk = document.createTreeWalker(doc, NodeFilter.SHOW_TEXT);
+    while (walk.nextNode()) {
+      const node = walk.currentNode;
+      if (node.parentElement.closest('.copy,.note,.foot')) continue;
+      for (let i = 0; i < node.data.length; i++) if (/\S/.test(node.data[i])) { flat += node.data[i]; map.push([node, i]); }
+    }
+    const want = quote.replace(/\s+/g, ''), at = flat.indexOf(want);
+    if (!want || at < 0) return null;
+    const range = document.createRange();
+    range.setStart(...map[at]);
+    const [node, i] = map[at + want.length - 1];
+    range.setEnd(node, i + 1);
+    return range;
+  }
+  paintNotes() {
+    if (!window.Highlight || !CSS.highlights) return;
+    const quotes = this.state.list.map((n) => n.quote);
+    if (this.state.pick) quotes.push(this.state.pick.quote);
+    CSS.highlights.set('notes', new Highlight(...quotes.map((q) => this.locate(q)).filter(Boolean)));
+  }
+  readSelection() {
+    const sel = window.getSelection(), quote = sel ? sel.toString().trim() : '';
+    if (!quote || !this.el || !this.el.contains(sel.anchorNode) || !this.locate(quote)) { if (this.state.sel) this.setState({ sel: null, menu: null }); return; }
+    const range = sel.getRangeAt(0), box = range.getBoundingClientRect(), base = this.el.parentElement.getBoundingClientRect();
+    let sec = 'Đầu tài liệu';
+    this.el.querySelectorAll('h2[id],h3[id]').forEach((h) => { if (range.comparePoint(h, 0) <= 0) sec = h.textContent.trim(); });
+    this.setState({ menu: null, sel: { quote, sec, x: Math.round(box.left - base.left + box.width / 2), y: Math.max(44, Math.round(box.top - base.top - 8)) } });
+  }
+  componentDidUpdate() { this.paintNotes(); }
+  // The reading column keeps at least 360px, so a panel may stop before its own maximum.
+  panel(key) {
+    const s = this.state, [min, max] = { side: [180, 360], insp: [240, 420] }[key];
+    const width = (k) => (k === 'side' ? s.sideW || (s.den === 'compact' ? 192 : 236) : s.inspW || 252);
+    const room = this.el ? this.el.parentElement.clientWidth : 1280, overlay = window.innerWidth <= 1000;
+    const other = key === 'side' ? (s.insp && !overlay ? width('insp') : 0) : (s.side && s.layout === 'three' && !overlay ? width('side') : 0);
+    return { w: width(key), min, max: Math.max(min, Math.min(max, room - other - (overlay && key === 'insp' ? 40 : 360))) };
+  }
+  resize(key, w) {
+    const { min, max } = this.panel(key);
+    this.setState({ [key + 'W']: Math.round(Math.min(max, Math.max(min, w))) });
+  }
+  startDrag(key, e) {
+    if (e.button) return;
+    const again = this.lastDown && this.lastDown.key === key && e.timeStamp - this.lastDown.t < 350;
+    this.lastDown = { key, t: e.timeStamp };
+    if (again) { this.setState({ [key + 'W']: 0 }); return; }
+    try { e.currentTarget.setPointerCapture(e.pointerId); } catch (err) { /* window listeners still follow the pointer */ }
+    const x = e.clientX, from = this.panel(key).w, dir = key === 'side' ? 1 : -1;
+    const move = (ev) => { if (!ev.buttons) { stop(); return; } this.resize(key, from + dir * (ev.clientX - x)); };
+    const stop = () => {
+      ['pointermove', 'pointerup', 'pointercancel'].forEach((t, i) => window.removeEventListener(t, i ? stop : move));
+      this.stopDrag = null;
+      this.setState({ drag: '' });
+    };
+    ['pointermove', 'pointerup', 'pointercancel'].forEach((t, i) => window.addEventListener(t, i ? stop : move));
+    this.stopDrag = stop;
+    this.setState({ drag: key, sel: null, menu: null });
+  }
+  handle(key) {
+    const { w, min, max } = this.panel(key), dir = key === 'side' ? 1 : -1;
+    const grow = dir > 0 ? 'right' : 'left', shrink = dir > 0 ? 'left' : 'right';
+    return {
+      w, min, max, at: w - (key === 'side' ? 5 : 6), on: this.state.drag === key, go: w <= min ? grow : w >= max ? shrink : 'both',
+      down: (e) => this.startDrag(key, e),
+      key: (e) => {
+        const step = { ArrowRight: 16 * dir, ArrowLeft: -16 * dir }[e.key];
+        if (!step && e.key !== 'Home' && e.key !== 'End') return;
+        e.preventDefault();
+        this.resize(key, step ? w + step : e.key === 'Home' ? min : max);
+      },
+    };
+  }
+  renderVals() {
+    const s = this.state;
+    const set = (patch) => () => this.setState(patch);
+    const flag = (key) => () => this.setState((p) => ({ [key]: !p[key] }));
+    const opts = (key, rows) => rows.map(([value, label, extra]) => ({ label, on: s[key] === value, pick: set({ [key]: value }), ...extra }));
+    const num = (key) => (e) => this.setState({ [key]: Number(e.target.value) });
+    const theme = s.mode === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : s.mode;
+    const heads = [
+      ['s1', 2, '1', 'Mục tiêu'], ['s2', 2, '2', 'Hiện trạng'], ['s3', 2, '3', 'Các bước', 1],
+      ['s4', 3, '3.1', 'Đổi API đăng nhập', 1], ['s5', 3, '3.2', 'Giữ đăng nhập cho người dùng cũ'],
+      ['s6', 2, '4', 'Rủi ro'], ['s7', 2, '5', 'Kiểm tra trước khi xong', 1],
+    ];
+    const jump = (id) => {
+      const el = this.el && this.el.querySelector('#' + id);
+      if (!el) return;
+      this.el.scrollTop += el.getBoundingClientRect().top - this.el.getBoundingClientRect().top - 28;
+      this.setState({ active: id });
+    };
+    const go = (id) => () => this.setState({ view: 'read', active: id, toc: false }, () => jump(id));
+    const items = heads.filter((h) => h[1] <= s.depth && h[3].toLowerCase().includes(s.q.trim().toLowerCase()))
+      .map(([id, l, n, t, c]) => ({ l: String(l), n, t: (s.num ? n + '  ' : '') + t, dot: s.mark && Boolean(c) && (l === 3 || id !== 's3' || s.depth === 2), on: s.active === id, go: go(id) }));
+    const current = heads.find((h) => h[0] === s.active);
+    const onScroll = () => {
+      const el = this.el;
+      if (!el) return;
+      const top = el.getBoundingClientRect().top + 120;
+      let active = 's1';
+      el.querySelectorAll('h2[id],h3[id]').forEach((h) => { if (h.getBoundingClientRect().top <= top) active = h.id; });
+      if (el.scrollTop > 0 && el.scrollTop + el.clientHeight >= el.scrollHeight - 4) active = 's7';
+      if (this.state.sel) this.setState({ sel: null, menu: null });
+      if (active !== this.state.active) this.setState({ active });
+    };
+    const dark = theme === 'dark';
+    const order = ['book', 'sans', 'serif'];
+    return {
+      ...s, theme, items,
+      rz: { side: this.handle('side'), insp: this.handle('insp') }, dragging: s.drag ? 'on' : 'off',
+      a: Object.fromEntries(['mark', 'wrap', 'breaks', 'notes', 'num'].map((k) => [k, s[k] ? 'on' : 'off'])),
+      showSide: s.side && s.layout === 'three', showRail: s.side && s.layout === 'rail',
+      tabLook: s.tab === 'look', tabContent: s.tab === 'content', copyLabel: s.copied || 'Sao chép',
+      copy: (e) => {
+        const text = e.currentTarget.parentElement.querySelector('code').textContent;
+        const done = (label) => { this.setState({ copied: label }); setTimeout(() => this.setState({ copied: '' }), 1600); };
+        const fail = () => done('Không chép được');
+        try { navigator.clipboard.writeText(text).then(() => done('Đã chép'), fail); } catch (err) { fail(); }
+      },
+      nextChange: () => this.setState({ view: 'read' }, () => {
+        const el = this.el, list = [...el.querySelectorAll('.chg')], top = el.getBoundingClientRect().top;
+        this.ci = ((this.ci ?? -1) + 1) % list.length;
+        const next = list[this.ci];
+        el.scrollTop += next.getBoundingClientRect().top - top - 90;
+      }),
+      onCss: (e) => {
+        if (!this.sheet) { this.sheet = new CSSStyleSheet(); document.adoptedStyleSheets = [...document.adoptedStyleSheets, this.sheet]; }
+        this.sheet.replaceSync(e.target.value);
+        this.setState({ css: e.target.value });
+      },
+      tabNotes: s.tab === 'notes', notLook: s.tab !== 'notes',
+      noNotes: !s.list.length && !s.pick, hasNotes: s.list.length > 1, composing: Boolean(s.pick), pickQuote: s.pick ? s.pick.quote : '',
+      focusBox: this.focusBox, onDraft: (e) => this.setState({ draft: e.target.value }),
+      showAdd: Boolean(s.sel) && !s.menu && s.view === 'read', showMenu: Boolean(s.sel && s.menu), menuX: s.menu ? s.menu.x : 0, menuY: s.menu ? s.menu.y : 0,
+      onMenu: (e) => {
+        this.readSelection();
+        if (!this.state.sel) return;
+        e.preventDefault();
+        const box = this.el.parentElement.getBoundingClientRect();
+        this.setState({ menu: { x: Math.round(e.clientX - box.left), y: Math.round(e.clientY - box.top) } });
+      },
+      copySel: () => { const drop = () => this.setState({ menu: null, sel: null }); try { navigator.clipboard.writeText(s.sel.quote).then(drop, drop); } catch (err) { drop(); } }, selX: s.sel ? s.sel.x : 0, selY: s.sel ? s.sel.y : 0,
+      onPick: (e) => { if (e.button === 2) return; setTimeout(() => this.readSelection(), 0); },
+      startNote: () => { this.setState({ pick: s.sel, sel: null, menu: null, draft: '', insp: true, tab: 'notes', editing: null }); },
+      cancelNote: set({ pick: null, draft: '', editing: null }),
+      saveNote: () => this.setState((p) => {
+        const text = p.draft.trim();
+        if (!text) return {};
+        const list = p.editing ? p.list.map((n) => (n.id === p.editing ? { ...n, text } : n)) : [...p.list, { id: Date.now(), quote: p.pick.quote, sec: p.pick.sec, text }];
+        return { list, pick: null, draft: '', editing: null, showPrompt: false };
+      }),
+      noteList: s.list.filter((n) => n.id !== s.editing).map((n) => ({
+        ...n,
+        copy: () => this.copyNotes([n], n.id), copyLabel: s.copiedId === n.id ? s.promptMsg : 'Sao chép prompt', ok: s.copiedId === n.id && !s.showPrompt, idle: s.copiedId !== n.id || s.showPrompt,
+        del: () => this.setState((p) => ({ list: p.list.filter((x) => x.id !== n.id), showPrompt: false })),
+        edit: set({ pick: n, draft: n.text, editing: n.id }),
+        go: () => this.setState({ view: 'read' }, () => {
+          const r = this.locate(n.quote);
+          if (r) this.el.scrollTop += r.getBoundingClientRect().top - this.el.getBoundingClientRect().top - 120;
+        }),
+      })),
+      prompt: this.promptText(s.only ? s.list.filter((n) => n.id === s.only) : s.list), showPrompt: s.showPrompt,
+      promptLabel: s.copiedId === 'all' ? s.promptMsg : 'Sao chép tất cả',
+      copyPrompt: () => this.copyNotes(s.list, 'all'),
+      tabs: opts('tab', [['look', 'Giao diện'], ['content', 'Nội dung'], ['notes', s.list.length ? 'Ghi chú ' + s.list.length : 'Ghi chú']]),
+      setupAttr: s.setup ? 'true' : 'false', toggleSetup: flag('setup'), onPre: (e) => this.setState({ pre: e.target.value }), onSuf: (e) => this.setState({ suf: e.target.value }),
+      samplePrompt: set({"pre": "Đọc file {file} rồi xử lý phần ghi chú dưới đây. Mỗi ghi chú có đoạn trích để tìm đúng chỗ và yêu cầu của tôi.", "suf": "Ghi chú là yêu cầu sửa thì sửa thẳng vào file, chỉ ở những chỗ liên quan, phần còn lại giữ nguyên. Ghi chú là câu hỏi thì trả lời, không sửa file. Không tìm thấy đoạn trích thì báo lại cho tôi, đừng đoán.\n\nXong thì tóm tắt mỗi ghi chú một dòng: đã sửa gì hoặc trả lời gì."}), preview: this.promptText(s.list),
+      dens: [['roomy', 'Thoáng', { size: 16, lh: 1.65, width: 680 }], ['compact', 'Gọn', { size: 14, lh: 1.5, width: 820 }]].map(([den, label, rest]) => ({ label, on: s.den === den, pick: set({ den, ...rest }) })),
+      layouts: opts('layout', [['three', 'Luôn hiện'], ['rail', 'Thu gọn']]),
+      wraps: opts('wrap', [[false, 'Cuộn ngang'], [true, 'Ngắt dòng']]),
+      noteOpts: opts('notes', [[false, 'Cuối trang'], [true, 'Cạnh đoạn']]),
+      breakOpts: opts('breaks', [[false, 'Gộp dòng'], [true, 'Giữ nguyên']]),
+      depths: opts('depth', [[2, 'Cấp 2'], [3, 'Cấp 3']]),
+      switches: [['mark', 'Đánh dấu chỗ vừa đổi'], ['reload', 'Tự tải lại khi file đổi'], ['num', 'Đánh số tiêu đề']].map(([k, label]) => ({ label, on: s[k], flip: flag(k) })), none: items.length === 0, pane: this.setPane, onScroll,
+      here: (s.num ? current[2] + '  ' : '') + current[3],
+      rendered: s.view !== 'raw', isRaw: s.view === 'raw',
+      tocAttr: s.toc ? 'true' : 'false', numAttr: s.num ? 'on' : 'off', notesAttr: s.notes ? 'on' : 'off',
+      flip: set({ mode: dark ? 'light' : 'dark' }), reset: () => { if (this.sheet) this.sheet.replaceSync(''); this.setState({ ...this.defaults, tab: s.tab, list: s.list, pre: s.pre, suf: s.suf }); },
+      toggleSide: flag('side'), toggleInsp: flag('insp'), toggleToc: flag('toc'), togglePop: flag('pop'), toggleNum: flag('num'), toggleNotes: flag('notes'),
+      nextFont: () => this.setState((p) => ({ font: order[(order.indexOf(p.font) + 1) % order.length] })),
+      onQ: (e) => this.setState({ q: e.target.value }), onSize: num('size'), onWidth: num('width'), onLh: num('lh'),
+      smaller: () => this.setState((p) => ({ size: Math.max(14, p.size - 1) })), bigger: () => this.setState((p) => ({ size: Math.min(26, p.size + 1) })),
+      views: opts('view', [['read', 'Đọc'], ['raw', 'Nguồn']]),
+      themes: opts('mode', [['auto', 'Tự động'], ['light', 'Sáng'], ['dark', 'Tối']]),
+      papers: opts('mode', [['auto', 'Tự động', { b: 'linear-gradient(90deg,#fff 50%,#1e1e20 50%)', f: '#7a7a82' }], ['light', 'Trắng', { b: '#ffffff', f: '#1d1d1f' }], ['sepia', 'Ngà', { b: '#f6efdf', f: '#33291c' }], ['dark', 'Tối', { b: '#1e1e20', f: '#e8e8eb' }]]),
+      fonts: opts('font', [['sans', 'Sans'], ['serif', 'Serif'], ['mono', 'Mono']]),
+      widths: opts('width', [[560, 'Hẹp'], [680, 'Vừa'], [840, 'Rộng']]),
+      accs: opts('acc', [["blue", "Xanh dương", {"c": "#0a64d6"}], ["purple", "Tím", {"c": "#7d38b5"}], ["green", "Xanh lá", {"c": "#1b7340"}], ["slate", "Slate", {"c": "linear-gradient(90deg, #eef1f5 50%, #475569 50%)"}], ["coffee", "Coffee", {"c": "linear-gradient(90deg, #f1e9de 50%, #7b4a2b 50%)"}], ["catppuccin", "Catppuccin", {"c": "linear-gradient(90deg, #e6e9ef 50%, #8839ef 50%)"}], ["rose", "Rosé Pine", {"c": "linear-gradient(90deg, #f2e9e1 50%, #a3465f 50%)"}]]),
+      accName: {"blue": "Xanh dương", "purple": "Tím", "green": "Xanh lá", "slate": "Slate", "coffee": "Coffee", "catppuccin": "Catppuccin", "rose": "Rosé Pine"}[s.acc],
+      raw: "# Chuyển đăng nhập từ JWT sang session cookie\n\nKế hoạch cho dịch vụ web. Người dùng đang đăng nhập\nkhông bị đăng xuất khi chuyển.\n\n## Mục tiêu\n\n- Khoá một tài khoản là phiên của tài khoản đó mất hiệu lực ngay.\n- Không còn lưu token trong `localStorage`.\n- API cho app di động giữ nguyên.\n\n## Các bước\n\n### Đổi API đăng nhập\n\n> [!WARNING]\n> Bật bảo vệ CSRF trước khi bật cookie.\n\n### Giữ đăng nhập cho người dùng cũ\n\nTrong 14 ngày, API nhận cả JWT lẫn cookie.[^2]\n",
+    };
+  }
+}
+</script>
+</body>
+</html>

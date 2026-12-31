@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>Postil: a margin brace gathers a passage and points at its note</title>
+  <rect x="9" y="9" width="110" height="110" rx="25" fill="#ffffff" stroke="#c9ccd2" stroke-width="2"/>
+  <g fill="#1d1d1f">
+    <rect x="22" y="37" width="28" height="7" rx="3.500"/>
+    <rect x="22" y="52.500" width="28" height="7" rx="3.500"/>
+    <rect x="22" y="68" width="28" height="7" rx="3.500"/>
+    <rect x="22" y="83.500" width="18" height="7" rx="3.500"/>
+  </g>
+  <path d="M58 30c10 0 12 5 12 13v8c0 8 4 13 12 13c-8 0-12 5-12 13v8c0 8-2 13-12 13" fill="none" stroke="#0a64d6" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="91" y="55" width="18" height="18" rx="4" fill="#ff9f0a"/>
+</svg>

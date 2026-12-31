@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
+  <!-- Lighter blue than the full version: #0a64d6 is too dark on a #35363a toolbar without a tile -->
+  <path fill-rule="evenodd" d="M2 1h10a2 2 0 0 1 2 2v5h-4v3H5v4H2zM5 4v4h6V4z" fill="#2b7de9"/>
+  <path d="M10 8h4l-3 3h-1z" fill="#ffb224"/>
+</svg>

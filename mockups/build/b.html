@@ -1,0 +1,28 @@
+<style>
+.cap{position:absolute;top:16px;right:20px;display:flex;gap:2px;padding:4px;border-radius:14px;background:var(--pop);border:1px solid var(--line);box-shadow:0 2px 10px rgba(0,0,0,.08);z-index:3}.cap .ib{width:40px;height:36px;border-radius:10px}
+.pop{position:absolute;top:72px;right:20px;width:292px;box-sizing:border-box;padding:18px;border-radius:16px;background:var(--pop);border:1px solid var(--line);box-shadow:var(--sh);z-index:4;display:flex;flex-direction:column;gap:18px}
+.papers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.papers button{padding:0;display:flex;flex-direction:column;gap:5px;align-items:center;font-size:12px}.papers .pp{width:100%;height:44px;border-radius:9px;box-sizing:border-box;border:1px solid var(--line);display:grid;place-items:center;font:600 17px Literata,serif}.papers button[aria-pressed=true] .pp{box-shadow:0 0 0 2px var(--pop),0 0 0 4px var(--acc)}
+.step{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;background:var(--fill);border-radius:10px}.step button{height:44px}.step output{min-width:56px;text-align:center;color:var(--tx)}
+.rail{position:absolute;left:14px;top:50%;transform:translateY(-50%);z-index:2;display:flex;flex-direction:column;padding:8px;border-radius:14px;border:1px solid transparent;max-width:300px}.rail button{display:flex;align-items:center;gap:12px;height:30px;padding:0 8px 0 4px;text-align:left;border-radius:7px}.rail .t{width:16px;height:2px;border-radius:2px;background:var(--mut);opacity:.6;flex:none}.rail button[data-l="3"] .t{width:9px;margin-right:7px}.rail button[aria-current=true] .t{background:var(--acc);opacity:1;height:4px}.rail .x{display:none;white-space:nowrap}.rail button[data-l="3"] .x{color:var(--mut)}.rail button[aria-current=true] .x{color:var(--acc);font-weight:600}
+.rail:hover,.rail:focus-within,.rail[data-open=true]{background:var(--pop);border-color:var(--line);box-shadow:var(--sh)}.rail:hover .x,.rail:focus-within .x,.rail[data-open=true] .x{display:block}.rail button:hover{background:var(--fill)}
+.rd .doc{padding:92px 32px 50vh}.rd .doc h1{font-size:2.3em;font-weight:600}.rd .doc h2,.rd .doc h3{font-weight:600}
+@media(max-width:860px){.rail:not([data-open=true]){display:none}.rd .doc{padding:80px 20px 80px}}
+</style>
+@@SPLIT@@
+<div class="v" data-theme="{{theme}}" data-acc="{{acc}}">
+<div class="cap" role="toolbar" aria-label="Công cụ đọc">
+<button class="ib" aria-label="Mục lục" aria-expanded="{{toc}}" onClick="{{toggleToc}}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5h10M7 10h10M7 15h10M3 5h.01M3 10h.01M3 15h.01"></path></svg></button>
+<button class="ib" aria-label="Kiểu chữ và nền" aria-expanded="{{pop}}" onClick="{{togglePop}}" style="font-family: Literata, serif; font-size: 17px; font-weight: 600">Aa</button>
+<button class="ib" aria-label="Đổi sáng tối" onClick="{{flip}}"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"></circle><path d="M10 3v14a7 7 0 0 0 0-14z" fill="currentColor"></path></svg></button>
+</div>
+<sc-if value="{{pop}}" hint-placeholder-val="{{ true }}"><section class="pop" aria-label="Kiểu chữ và nền">
+<div class="papers"><sc-for list="{{papers}}" as="o" hint-placeholder-count="3"><button aria-pressed="{{o.on}}" onClick="{{o.pick}}"><span class="pp" style="background: {{o.b}}; color: {{o.f}}">Aa</span>{{o.label}}</button></sc-for></div>
+<div class="step"><button aria-label="Chữ nhỏ hơn" onClick="{{smaller}}" style="font-size: 14px">A</button><output>{{size}} px</output><button aria-label="Chữ lớn hơn" onClick="{{bigger}}" style="font-size: 22px">A</button></div>
+<div class="seg"><sc-for list="{{fonts}}" as="o" hint-placeholder-count="3"><button aria-pressed="{{o.on}}" onClick="{{o.pick}}">{{o.label}}</button></sc-for></div>
+<div class="seg"><sc-for list="{{widths}}" as="o" hint-placeholder-count="3"><button aria-pressed="{{o.on}}" onClick="{{o.pick}}">{{o.label}}</button></sc-for></div>
+</section></sc-if>
+<nav class="rail" aria-label="Mục lục" data-open="{{tocAttr}}"><sc-for list="{{items}}" as="h" hint-placeholder-count="6"><button data-l="{{h.l}}" aria-label="{{h.t}}" aria-current="{{h.on}}" onClick="{{h.go}}"><span class="t"></span><span class="x">{{h.t}}</span></button></sc-for></nav>
+<main class="scroll rd" ref="{{pane}}" onScroll="{{onScroll}}"><article class="doc" data-font="{{font}}" style="font-size: {{size}}px; max-width: {{width}}px; line-height: {{lh}}">
+@@DOC@@
+</article></main>
+</div>

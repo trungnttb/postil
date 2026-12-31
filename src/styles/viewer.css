@@ -1,0 +1,834 @@
+/* Real Markdown output, drawings, the enlarged view, notes and print. app.css holds the colors and the layout. */
+html,
+body {
+  margin: 0;
+  height: 100%;
+}
+
+.doc .fnote {
+  display: none;
+}
+
+.doc .fnote p {
+  margin: 0 0 0.5em;
+}
+
+.doc .fnote p:last-child {
+  margin: 0;
+}
+
+.v a {
+  color: var(--acc);
+}
+
+.v .doc img,
+.v .doc video {
+  max-width: 100%;
+  height: auto;
+}
+
+.doc hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 2em 0;
+}
+
+.doc h4,
+.doc h5,
+.doc h6 {
+  font-size: 1em;
+  line-height: 1.4;
+  margin: 1.5em 0 0.35em;
+}
+
+.doc h5,
+.doc h6 {
+  color: var(--mut);
+}
+
+.doc details {
+  margin: 0 0 1em;
+}
+
+.doc summary {
+  cursor: pointer;
+}
+
+.doc kbd {
+  font: 0.82em/1.4 var(--mono);
+  background: var(--code);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 0.1em 0.4em;
+}
+
+.doc[data-num='on'] h2:before,
+.doc[data-num='on'] h3:before {
+  content: none;
+}
+
+.doc[data-num='on'] [data-n]:before {
+  content: attr(data-n);
+  color: var(--mut);
+  font-weight: 400;
+  margin-right: 0.5em;
+}
+
+.doc .b > :first-child {
+  margin-top: 0;
+}
+
+.doc .b > :last-child {
+  margin-bottom: 0;
+}
+
+/* Each top-level block has a wrapper, so the spacing between blocks lives on it. */
+.doc .b {
+  position: relative;
+  margin: 0 0 1em;
+}
+
+.doc .b:has(> h1) {
+  margin-bottom: 0.7em;
+}
+
+.doc .b:has(> h2) {
+  margin: 2.2em 0 0.7em;
+}
+
+.doc .b:has(> h3),
+.doc .b:has(> h4) {
+  margin: 1.7em 0 0.45em;
+}
+
+.doc .b:first-child {
+  margin-top: 0;
+}
+
+.v[data-den='compact'] .doc .b {
+  margin-bottom: 0.6em;
+}
+
+.v[data-den='compact'] .doc .b:has(> h2) {
+  margin: 1.2em 0 0.35em;
+}
+
+.v[data-den='compact'] .doc .b:has(> h3),
+.v[data-den='compact'] .doc .b:has(> h4) {
+  margin: 0.95em 0 0.25em;
+}
+
+.doc li > p {
+  margin: 0.4em 0;
+}
+
+.doc li > ul,
+.doc li > ol {
+  margin: 0.2em 0;
+}
+
+.doc li.task {
+  list-style: none;
+  margin-left: -1.5em;
+  padding-left: 25px;
+}
+
+.doc li.task .box {
+  display: inline-block;
+  margin: 0 10px 0 -25px;
+}
+
+.doc li.task > p {
+  display: inline;
+}
+
+.doc blockquote.alert {
+  background: var(--wbg);
+}
+
+.doc blockquote.alert > p {
+  margin: 0 0 0.6em;
+}
+
+.doc blockquote.alert > :last-child {
+  margin-bottom: 0;
+}
+
+.doc blockquote.alert .at {
+  display: block;
+  font-weight: 600;
+  color: var(--wtx);
+  margin-bottom: 3px;
+}
+
+.doc blockquote:is(.note, .tip, .important) {
+  display: block;
+  font: inherit;
+  color: inherit;
+  background: var(--code);
+}
+
+.doc blockquote:is(.note, .tip, .important) .at {
+  color: var(--acc);
+}
+
+.doc .fref a {
+  text-decoration: none;
+}
+
+.doc .foot p {
+  margin: 0.3em 0;
+}
+
+.front {
+  font-size: 0.86em;
+  color: var(--mut);
+}
+
+.front pre {
+  margin: 0.6em 0 0;
+}
+
+.math[data-display] {
+  display: block;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.2em 0;
+}
+
+.math-error {
+  color: var(--wtx);
+  font-family: var(--mono);
+}
+
+.hljs-keyword,
+.hljs-literal,
+.hljs-built_in,
+.hljs-selector-tag,
+.hljs-type,
+.hljs-doctag {
+  color: var(--k);
+}
+
+.hljs-string,
+.hljs-regexp,
+.hljs-addition,
+.hljs-symbol,
+.hljs-bullet {
+  color: var(--s);
+}
+
+.hljs-title,
+.hljs-number,
+.hljs-attr,
+.hljs-attribute,
+.hljs-variable,
+.hljs-section,
+.hljs-name,
+.hljs-selector-class,
+.hljs-selector-id {
+  color: var(--n);
+}
+
+.hljs-comment,
+.hljs-quote,
+.hljs-meta {
+  color: var(--mut);
+}
+
+.hljs-deletion {
+  color: var(--wtx);
+}
+
+.figerr {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.figpic {
+  overflow-x: auto;
+}
+
+.figpic svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.fig[data-state='drawing'] .figpic {
+  min-height: 60px;
+  color: var(--mut);
+  font: 12px/1.4 var(--ui);
+}
+
+.v[data-theme='dark'] .fig[data-kind='wavedrom'] svg,
+.v[data-theme='dark'] .zoom[data-kind='wavedrom'] svg {
+  filter: invert(1) hue-rotate(180deg);
+}
+
+.zoom .bar b {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+}
+
+.zoom .hold {
+  place-items: safe center;
+}
+
+.zoom .hold :is(svg, img) {
+  max-width: none !important;
+  height: auto;
+}
+
+.panes > .insp {
+  z-index: 3;
+}
+
+.empty {
+  margin: 0;
+  color: var(--mut);
+  line-height: 1.5;
+}
+
+.side .empty {
+  padding: 0 10px;
+}
+
+.lab.split {
+  display: flex;
+  justify-content: space-between;
+}
+
+.lab.block {
+  display: block;
+}
+
+.lab.help {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.titles {
+  min-width: 0;
+  flex: 1;
+  padding-left: 4px;
+}
+
+.titles > div {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.titles .name {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.titles .path {
+  color: var(--mut);
+  font-size: 12px;
+}
+
+.changes {
+  display: flex;
+  align-items: center;
+}
+
+.changes .next svg {
+  width: 13px;
+  height: 13px;
+}
+
+.ntools,
+.nacts {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.nacts .lab {
+  flex: 1;
+  margin: 0;
+}
+
+.ntools .sub-b {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 11px !important;
+  margin-right: auto;
+}
+
+.ntools .sub-b .ico {
+  width: 15px;
+  height: 15px;
+}
+
+.ntools .mini,
+.nacts .mini {
+  width: 30px;
+  height: 30px;
+}
+
+.mini:disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.v .mini.go {
+  background: var(--accbg) !important;
+  color: #fff !important;
+}
+
+.dlg {
+  width: min(860px, calc(100vw - 48px));
+  max-height: calc(100vh - 48px);
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--side);
+  color: var(--tx);
+  box-shadow: var(--sh);
+}
+
+.dlg::backdrop {
+  background: rgb(0 0 0 / 0.35);
+}
+
+.dlg-in {
+  padding: 16px 20px 20px;
+}
+
+.dlg header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 -6px 14px 0;
+  font-size: 15px;
+}
+
+.dlg-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.dlg-cols > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.dlg-cols > div > label {
+  width: 100%;
+}
+
+.dlg .ptx {
+  height: 96px;
+}
+
+.dlg .closing {
+  height: 190px;
+}
+
+.dlg-cols > label {
+  display: flex;
+  flex-direction: column;
+}
+
+.dlg .preview {
+  flex: 1;
+  min-height: 200px;
+  resize: none;
+  background: var(--code);
+}
+
+/* The left padding keeps the text clear of the collapsed outline, which lies over this edge. */
+.main .raw {
+  padding: 32px 40px 48px 72px;
+  margin: 0;
+}
+
+.manual {
+  height: 170px;
+}
+
+.compose {
+  font-family: var(--ui);
+  font-size: 13.5px;
+  height: 84px;
+}
+
+.card .q[data-static] {
+  cursor: default;
+}
+
+.lang {
+  font: inherit;
+  color: var(--tx);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 6px 8px;
+  width: 100%;
+}
+
+.fig[data-show='picture'][data-state='ok'] pre,
+.fig[data-state='drawing'] pre,
+.fig[data-show='code'] .figpic,
+.fig[data-state='error'] .figpic,
+.fig[data-state='error'] [data-do='toggle'],
+.fig:not([data-state='ok']) [data-do='enlarge'],
+.fig:not([data-state='ok']) [data-do='full'],
+.fig[data-show='code'] [data-do='full'],
+.fig[data-show='code'] [data-do='enlarge'] {
+  display: none;
+}
+
+/* Scrollbars stay out of sight until the pointer is over the area they scroll. */
+.v ::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.v ::-webkit-scrollbar-track,
+.v ::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+.v ::-webkit-scrollbar-thumb {
+  min-height: 36px;
+  border: 3px solid transparent;
+  border-radius: 5px;
+  background: var(--thumb) content-box;
+}
+
+/* The color travels through a property of the scrolling element: Chrome does not repaint a thumb for :hover rules on the thumb itself. */
+.v :is(.main, .side, .insp, .hold, .figpic, .tw, .math, pre, textarea) {
+  --thumb: transparent;
+}
+
+.v :is(.main, .side, .insp, .hold, .figpic, .tw, .math, pre, textarea):hover {
+  --thumb: color-mix(in srgb, var(--mut) 45%, transparent);
+}
+
+.v ::-webkit-scrollbar-thumb:hover,
+.v ::-webkit-scrollbar-thumb:active {
+  border-width: 2px;
+  background-color: color-mix(in srgb, var(--mut) 80%, transparent);
+}
+
+/* This handle lies inside its panel, so it does not cover the scrollbar of the text beside it. */
+.rz[data-side='insp']:before {
+  left: 0;
+}
+
+.rz[data-side='insp']:after {
+  left: -2px;
+}
+
+.figbar .mini + .mini {
+  margin-left: 2px;
+}
+
+.figbar .mini .ico,
+.figbar .mini {
+  color: var(--mut);
+}
+
+.fig[data-state='ok'] .figpic {
+  cursor: zoom-in;
+}
+
+.doc img[data-big] {
+  cursor: zoom-in;
+}
+
+.doc a img[data-big] {
+  cursor: pointer;
+}
+
+.imgtools {
+  position: absolute;
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 9px;
+  background: var(--pop);
+  border: 1px solid var(--line);
+  box-shadow: var(--sh);
+}
+
+.zoom .hold {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.zoom .hold[data-drag='true'] {
+  cursor: grabbing;
+}
+
+.zoom .fit {
+  min-width: 52px;
+  height: 32px;
+  margin-left: 4px;
+  border-radius: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.zoom .fit:hover {
+  background: var(--fill);
+}
+
+.ib {
+  position: relative;
+}
+
+.count {
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  box-sizing: border-box;
+  border-radius: 8px;
+  background: var(--accbg);
+  color: #fff;
+  font: 600 10px/16px var(--ui);
+  text-align: center;
+}
+
+.card[data-current='true'] {
+  border-color: var(--acc);
+  box-shadow: 0 0 0 1px var(--acc);
+}
+
+.unsaved {
+  position: absolute;
+  z-index: 8;
+  left: 50%;
+  bottom: 20px;
+  transform: translateX(-50%);
+  max-width: min(520px, calc(100% - 40px));
+  margin: 0;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: var(--tx);
+  color: var(--bg);
+  box-shadow: var(--sh);
+}
+
+.zoom:focus {
+  outline: none;
+}
+
+.undo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--mut);
+}
+
+.undo button {
+  color: var(--acc);
+  font-weight: 600;
+  padding: 4px 8px;
+}
+
+.v input[type='range'] {
+  appearance: none;
+  background: none;
+}
+
+.v input[type='range']::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--fill);
+}
+
+.v input[type='range']::-webkit-slider-thumb {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -6px;
+  border-radius: 50%;
+  background: var(--accbg);
+  border: 2px solid var(--pop);
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.main:focus {
+  outline: none;
+}
+
+/* Keeps position: fixed in a document's own HTML inside the article. */
+.main .doc {
+  contain: layout;
+}
+
+/* The scrollbar takes its room from the padding, so controls keep their width with and without it. */
+.panes > .insp {
+  padding-right: 6px;
+  scrollbar-gutter: stable;
+}
+
+.zoom .bar .ib {
+  margin-left: 4px;
+}
+
+.mini .ico {
+  width: 15px;
+  height: 15px;
+}
+
+.sw span.half {
+  background: linear-gradient(90deg, var(--a) 50%, var(--b) 50%);
+}
+
+/* No margin is left for the rail on a narrow window; it would cover the text. */
+@media (max-width: 700px) {
+  .main .raw {
+    padding: 20px;
+  }
+
+  .dlg-cols {
+    grid-template-columns: 1fr;
+  }
+
+  .rail {
+    display: none;
+  }
+
+  .panes > .side {
+    display: flex;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 4;
+    box-shadow: var(--sh);
+  }
+}
+
+@media print {
+  @page {
+    margin: 16mm;
+  }
+
+  html,
+  body,
+  .v,
+  .app,
+  .panes,
+  .main {
+    display: block;
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+    background: none;
+  }
+
+  .bar,
+  .side,
+  .rail,
+  .insp,
+  .rz,
+  .addn,
+  .zoom,
+  .copy,
+  .imgtools,
+  .figbar button {
+    display: none !important;
+  }
+
+  .main .doc,
+  .v[data-den='compact'] .main .doc {
+    padding: 0;
+    max-width: none !important;
+  }
+
+  .main .doc {
+    contain: none;
+  }
+
+  .main {
+    container-type: normal;
+  }
+
+  .doc .chg:before {
+    content: none !important;
+  }
+
+  .doc pre code,
+  .doc .codebox code {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .doc .art code {
+    white-space: pre;
+  }
+
+  .codebox pre {
+    padding-top: 16px;
+  }
+
+  .doc pre,
+  .fig,
+  .doc blockquote,
+  .doc tr,
+  .doc img,
+  .math[data-display] {
+    break-inside: avoid;
+  }
+
+  /* The heading's wrapper is what sits next to the following block. */
+  .doc .b:has(> :is(h1, h2, h3, h4, h5, h6)) {
+    break-after: avoid;
+  }
+
+  .doc p,
+  .doc li {
+    orphans: 3;
+    widows: 3;
+  }
+
+  .v,
+  .v * {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .v[data-paper='on'] {
+    --bg: #fff;
+    --tx: #1d1d1f;
+    --mut: #62626a;
+    --line: #dcdce0;
+    --code: #f4f4f6;
+    --acc: #0a64d6;
+    --wbg: #fdf1e0;
+    --wtx: #8a4300;
+    --k: #9b2583;
+    --s: #1b6b38;
+    --n: #0b5cad;
+  }
+
+  .v[data-paper='on'] .fig {
+    background: #29292c;
+    --mut: #a6a6ae;
+    --tx: #e8e8eb;
+  }
+}

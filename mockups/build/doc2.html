@@ -1,0 +1,48 @@
+<h1>Chuyển đăng nhập từ JWT sang session cookie</h1>
+<p class="lede">Kế hoạch cho dịch vụ web. Người dùng đang đăng nhập không bị đăng xuất khi chuyển.</p>
+<h2 id="s1">Mục tiêu</h2>
+<ul>
+<li>Khoá một tài khoản là phiên của tài khoản đó mất hiệu lực ngay.</li>
+<li>Không còn lưu token trong <code>localStorage</code>.</li>
+<li>API cho app di động giữ nguyên.</li>
+</ul>
+<h2 id="s2">Hiện trạng</h2>
+<div class="nw"><p>Trình duyệt giữ JWT và tự gửi kèm mỗi request. Server chỉ kiểm tra chữ ký, nên không thu hồi được token trước khi hết hạn.<sup>1</sup></p>
+<aside class="note"><b>1</b> Muốn thu hồi thì phải lưu thêm danh sách token bị chặn, tức là vẫn cần tra cứu ở mỗi request.</aside></div>
+<pre class="art" tabindex="0"><code>+-----------+   Bearer JWT    +---------+   user_id   +------------+
+|  Browser  | --------------&gt; |   API   | ----------&gt; |  Postgres  |
++-----------+                 +---------+             +------------+
+      |                            |
+      +-- localStorage             +-- verify signature only</code></pre>
+<h2 id="s3">Các bước</h2>
+<h3 id="s4">Đổi API đăng nhập</h3>
+<p class="chg">Khi đăng nhập thành công, server tạo một dòng trong bảng <code>sessions</code> và trả về cookie. Cookie có <code>HttpOnly</code>, nên JavaScript trên trang không đọc được.</p>
+<div class="codebox"><button class="copy" onClick="{{copy}}">{{copyLabel}}</button><pre tabindex="0"><code><i class="k">const</i> session = <i class="k">await</i> db.sessions.<i class="n">create</i>({ userId: user.id, expiresAt: <i class="n">addDays</i>(<i class="k">new</i> <i class="n">Date</i>(), <i class="s">30</i>), userAgent: req.headers[<i class="s">'user-agent'</i>] })
+
+res.<i class="n">cookie</i>(<i class="s">'sid'</i>, session.id, { httpOnly: <i class="k">true</i>, secure: <i class="k">true</i>, sameSite: <i class="s">'lax'</i> })</code></pre></div>
+<div class="alert warn chg"><p class="at"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3.2 17.6 16.5H2.4zM10 8.2v3.6M10 14.2h.01"></path></svg>Cảnh báo</p><p>Bật bảo vệ CSRF trước khi bật cookie. Trình duyệt tự gửi cookie, kể cả khi request đến từ trang khác.</p></div>
+<h3 id="s5">Giữ đăng nhập cho người dùng cũ</h3>
+<div class="nw"><p>Trong 14 ngày, API nhận cả JWT lẫn cookie. Request nào còn dùng JWT thì được cấp cookie mới.<sup>2</sup></p>
+<aside class="note"><b>2</b> 14 ngày là thời hạn của JWT hiện tại. Sau mốc này không còn token cũ nào hợp lệ.</aside></div>
+<p>Thứ tự triển khai:
+Bật ghi cookie ở server.
+Phát hành bản web mới.
+Tắt nhận JWT từ web.</p>
+<h2 id="s6">Rủi ro</h2>
+<div class="tw"><table>
+<thead><tr><th>Rủi ro</th><th>Dấu hiệu</th><th>Cách xử lý</th></tr></thead>
+<tbody>
+<tr><td>Thêm truy vấn ở mỗi request</td><td>Thời gian phản hồi tăng</td><td>Đánh index cho <code>sessions.id</code></td></tr>
+<tr><td>Subdomain không nhận cookie</td><td>Lỗi 401 ở trang quản trị</td><td>Đặt <code>Domain</code> cho cookie</td></tr>
+<tr><td>Bảng sessions lớn dần</td><td>Nhiều dòng đã hết hạn</td><td>Xoá phiên hết hạn mỗi đêm</td></tr>
+</tbody></table></div>
+<h2 id="s7">Kiểm tra trước khi xong</h2>
+<ul class="tasks chg">
+<li><span class="box on" aria-hidden="true"></span>Đăng nhập mới tạo đúng một phiên</li>
+<li><span class="box on" aria-hidden="true"></span>Khoá tài khoản thì request kế tiếp trả về 401</li>
+<li><span class="box" aria-hidden="true"></span>Người đang dùng JWT không bị đăng xuất</li>
+</ul>
+<section class="foot" aria-label="Chú thích"><ol>
+<li>Muốn thu hồi thì phải lưu thêm danh sách token bị chặn, tức là vẫn cần tra cứu ở mỗi request.</li>
+<li>14 ngày là thời hạn của JWT hiện tại. Sau mốc này không còn token cũ nào hợp lệ.</li>
+</ol></section>

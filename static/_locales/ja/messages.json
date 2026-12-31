@@ -1,0 +1,4 @@
+{
+  "name": { "message": "Postil – Markdownビューア" },
+  "description": { "message": "Markdownファイルを読みやすく表示。図や数式に対応し、気になる箇所に書いたメモをAIへのプロンプトとしてコピーできます。" }
+}

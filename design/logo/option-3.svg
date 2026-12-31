@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>Postil: a manicule, the pointing hand readers drew in margins</title>
+  <rect x="8" y="8" width="112" height="112" rx="26" fill="#0a64d6"/>
+  <!-- Cuff -->
+  <rect x="21" y="45" width="13" height="50" rx="4" fill="#ffb224"/>
+  <g fill="#ffffff">
+    <!-- Back of the hand, thumb and index finger -->
+    <path d="M38 52C46 50 51 43 57 36c4-4.500 11-4.500 13.500 0s1 8.500-1.500 12l-1.500 2H101a7 7 0 0 1 0 14H64v29H50c-5 0-8-1-12-3z"/>
+    <!-- Curled fingers -->
+    <rect x="54" y="67" width="29" height="11.500" rx="5.750"/>
+    <rect x="54" y="81.500" width="24" height="11.500" rx="5.750"/>
+  </g>
+</svg>

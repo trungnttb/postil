@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Postil logo options</title>
+<style>
+  body { margin: 0; padding: 32px; width: 1536px; background: #f5f5f7; font: 600 28px/1 -apple-system, system-ui, sans-serif; color: #1d1d1f; }
+  .row { display: grid; grid-template-columns: 40px 1fr 1fr; align-items: center; gap: 16px; margin-bottom: 20px; }
+  .row:last-child { margin-bottom: 0; }
+  .half { display: flex; height: 232px; border-radius: 14px; overflow: hidden; }
+  .main { width: 316px; display: flex; align-items: center; gap: 24px; padding-left: 24px; }
+  .stack { display: flex; flex-direction: column; align-items: center; gap: 22px; }
+  .bar { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; }
+  img, canvas { display: block; }
+  canvas { width: 160px; height: 160px; image-rendering: pixelated; }
+</style>
+<body>
+<script>
+  // 128+ and 48/32 px use the full drawing, 16 px uses the small one.
+  // The magnified copy is a real 16x16 raster scaled 10x with nearest-neighbour.
+  const el = (tag, cls, parent) => {
+    const node = document.createElement(tag);
+    if (cls) node.className = cls;
+    parent.append(node);
+    return node;
+  };
+  const icon = (parent, src, size) => {
+    const img = el('img', '', parent);
+    img.src = src;
+    img.width = img.height = size;
+    return img;
+  };
+  for (const n of [4, 9, 10]) {
+    const full = `option-${n}.svg`;
+    const small = `option-${n}-small.svg`;
+    const row = el('div', 'row', document.body);
+    el('div', '', row).textContent = n;
+    for (const [a, b] of [['#ffffff', '#dee1e6'], ['#202124', '#35363a']]) {
+      const half = el('div', 'half', row);
+      const main = el('div', 'main', half);
+      main.style.background = a;
+      icon(main, full, 192);
+      const stack = el('div', 'stack', main);
+      icon(stack, full, 48);
+      icon(stack, full, 32);
+      icon(stack, small, 16);
+      for (const color of [a, b]) {
+        const bar = el('div', 'bar', half);
+        bar.style.background = color;
+        const canvas = el('canvas', '', bar);
+        canvas.width = canvas.height = 16;
+        const img = icon(bar, small, 16);
+        img.decode().then(() => canvas.getContext('2d').drawImage(img, 0, 0, 16, 16));
+      }
+    }
+  }
+</script>
+</body>
+</html>

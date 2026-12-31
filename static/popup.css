@@ -1,0 +1,57 @@
+:root {
+  color-scheme: light dark;
+  --tx: light-dark(#1d1d1f, #e8e8eb);
+  --mut: light-dark(#62626a, #a6a6ae);
+  --fill: light-dark(#e7e7eb, #414147);
+  --line: light-dark(#dcdce0, #3d3d42);
+}
+
+body {
+  margin: 0;
+  width: 300px;
+  font: 13px/1.5 -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  color: var(--tx);
+  background: light-dark(#fff, #1e1e20);
+}
+
+section {
+  padding: 14px 16px 16px;
+}
+
+section + section {
+  border-top: 1px solid var(--line);
+}
+
+h2 {
+  margin: 0 0 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--mut);
+}
+
+p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  border-radius: 8px;
+  padding: 8px 12px;
+  margin-top: 10px;
+  background: var(--fill);
+  cursor: pointer;
+}
+
+.main {
+  background: #0a64d6;
+  color: #fff;
+  font-weight: 600;
+}
+
+button:focus-visible {
+  outline: 3px solid light-dark(#0a64d6, #6bb0ff);
+  outline-offset: 1px;
+}

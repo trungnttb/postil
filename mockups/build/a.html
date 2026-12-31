@@ -1,0 +1,43 @@
+<style>
+.app{display:grid;grid-template-rows:52px minmax(0,1fr);height:100%}.bar{display:flex;align-items:center;gap:8px;padding:0 12px;background:var(--bar);border-bottom:1px solid var(--line)}
+.panes{display:flex;min-height:0}.side{width:236px;flex:none;background:var(--side);border-right:1px solid var(--line);padding:12px 10px;box-sizing:border-box;display:flex;flex-direction:column;gap:10px;overflow:auto}.insp{width:252px;flex:none;background:var(--side);border-left:1px solid var(--line);padding:18px 16px;box-sizing:border-box;display:flex;flex-direction:column;gap:20px;overflow:auto}
+.find{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:6px 10px;width:100%;box-sizing:border-box}.find::placeholder{color:var(--mut);opacity:1}
+.ol{display:flex;flex-direction:column;gap:1px}.ol button{text-align:left;padding:6px 10px;border-radius:7px;line-height:1.35}.ol button:hover{background:var(--fill)}.ol button[data-l="3"]{padding-left:26px;color:var(--mut)}.ol button[aria-current=true]{background:var(--accbg);color:#fff}
+.sw{display:flex;gap:4px;margin-left:-6px}.sw button{width:36px;height:36px;border-radius:50%;padding:0;display:grid;place-items:center}.sw span{width:20px;height:20px;border-radius:50%;box-sizing:border-box}.sw button[aria-pressed=true] span{box-shadow:0 0 0 2px var(--side),0 0 0 4px var(--tx)}
+.main{flex:1;min-width:0}.main .doc{padding:44px 40px 50vh;box-sizing:content-box}.raw{margin:0;padding:36px 40px;font:13.5px/1.7 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:1000px){.insp{position:absolute;right:0;top:52px;bottom:0;box-shadow:var(--sh)}}@media(max-width:700px){.side{display:none}.main .doc{padding:28px 20px 60px}.path{display:none}}
+</style>
+@@SPLIT@@
+<div class="v" data-theme="{{theme}}" data-acc="{{acc}}">
+<div class="app">
+<header class="bar">
+<button class="ib" aria-label="Ẩn hoặc hiện mục lục" aria-pressed="{{side}}" onClick="{{toggleSide}}"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="4" width="15" height="12" rx="2.5"></rect><path d="M8 4v12"></path></svg></button>
+<div style="min-width: 0; flex: 1; padding-left: 4px"><div style="font-weight: 600; font-size: 14px">cap-quyen.md</div><div class="path" style="color: var(--mut); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">file:///Users/me/docs/cap-quyen.md</div></div>
+<div class="seg" role="group" aria-label="Chế độ xem"><sc-for list="{{views}}" as="o" hint-placeholder-count="2"><button aria-pressed="{{o.on}}" onClick="{{o.pick}}">{{o.label}}</button></sc-for></div>
+<button class="ib" aria-label="Đổi sáng tối" onClick="{{flip}}"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"></circle><path d="M10 3v14a7 7 0 0 0 0-14z" fill="currentColor"></path></svg></button>
+<button class="ib" aria-label="Ẩn hoặc hiện tuỳ chỉnh" aria-pressed="{{insp}}" onClick="{{toggleInsp}}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h6M13 6h4M3 14h3M10 14h7"></path><circle cx="11" cy="6" r="2"></circle><circle cx="8" cy="14" r="2"></circle></svg></button>
+</header>
+<div class="panes">
+<sc-if value="{{side}}" hint-placeholder-val="{{ true }}"><nav class="side" aria-label="Mục lục">
+<input class="find" type="search" aria-label="Lọc mục lục" placeholder="Lọc mục lục" value="{{q}}" onInput="{{onQ}}">
+<div class="ol"><sc-for list="{{items}}" as="h" hint-placeholder-count="6"><button data-l="{{h.l}}" aria-current="{{h.on}}" onClick="{{h.go}}">{{h.t}}</button></sc-for></div>
+<sc-if value="{{none}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 0 10px; color: var(--mut)">Không có mục nào khớp.</p></sc-if>
+</nav></sc-if>
+<main class="main scroll" ref="{{pane}}" onScroll="{{onScroll}}">
+<sc-if value="{{rendered}}" hint-placeholder-val="{{ true }}"><article class="doc" data-font="{{font}}" style="font-size: {{size}}px; max-width: {{width}}px; line-height: {{lh}}">
+@@DOC@@
+</article></sc-if>
+<sc-if value="{{isRaw}}" hint-placeholder-val="{{ false }}"><pre class="raw">{{raw}}</pre></sc-if>
+</main>
+<sc-if value="{{insp}}" hint-placeholder-val="{{ true }}"><aside class="insp" aria-label="Tuỳ chỉnh">
+<div><p class="lab">Giao diện</p><div class="seg"><sc-for list="{{themes}}" as="o" hint-placeholder-count="3"><button aria-pressed="{{o.on}}" onClick="{{o.pick}}">{{o.label}}</button></sc-for></div></div>
+<div><p class="lab">Màu nhấn</p><div class="sw"><sc-for list="{{accs}}" as="o" hint-placeholder-count="4"><button aria-label="{{o.label}}" aria-pressed="{{o.on}}" onClick="{{o.pick}}"><span style="background: {{o.c}}"></span></button></sc-for></div></div>
+<div><p class="lab">Phông chữ</p><div class="seg"><sc-for list="{{fonts}}" as="o" hint-placeholder-count="3"><button aria-pressed="{{o.on}}" onClick="{{o.pick}}">{{o.label}}</button></sc-for></div></div>
+<label><span class="lab" style="display: flex; justify-content: space-between"><span>Cỡ chữ</span><span>{{size}} px</span></span><input type="range" min="13" max="22" step="1" value="{{size}}" onInput="{{onSize}}"></label>
+<label><span class="lab" style="display: flex; justify-content: space-between"><span>Độ rộng cột</span><span>{{width}} px</span></span><input type="range" min="520" max="960" step="20" value="{{width}}" onInput="{{onWidth}}"></label>
+<label><span class="lab" style="display: flex; justify-content: space-between"><span>Giãn dòng</span><span>{{lh}}</span></span><input type="range" min="1.4" max="2" step="0.05" value="{{lh}}" onInput="{{onLh}}"></label>
+<button onClick="{{reset}}" style="padding: 8px 12px; border-radius: 8px; background: var(--fill)">Về mặc định</button>
+</aside></sc-if>
+</div>
+</div>
+</div>
