@@ -35,7 +35,7 @@ jobs:
           include-hidden-files: true
 
   browsers:
-    # The runner image includes both. They differ from Playwright's Chromium, once in a way that let documents run scripts.
+    # The browsers readers have. They differ from Playwright's Chromium, once in a way that let documents run scripts.
     strategy:
       fail-fast: false
       matrix:
@@ -52,6 +52,8 @@ jobs:
           cache: npm
       - run: npm ci --ignore-scripts
       - run: npm run build
+      # The runner image has an older version.
+      - run: npx playwright-core install --force ${{ matrix.browser }}
       - run: npm run test:e2e
         env:
           BROWSER: ${{ matrix.browser }}

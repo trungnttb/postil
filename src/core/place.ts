@@ -3,7 +3,7 @@ export interface Place {
   block: number;
   /** Identifies the block's source without storing its text. */
   mark: number;
-  /** How much of the block is above the top edge, from 0 to 1. */
+  /** The top edge's position in the block: 0 at its start, 1 at its end, negative in the space above it. */
   part: number;
 }
 

@@ -28,6 +28,9 @@ export default async function () {
 
     page = await b.visit(file);
     await near(page, want, 'the place is restored');
+    await page.reload({ waitUntil: 'commit' });
+    await page.locator('.doc .b').first().waitFor();
+    // Leaving while drawings are missing must not replace the place.
     await page.reload();
     await page.locator('.doc .b').first().waitFor();
     await near(page, want, 'the place survives a reload');
@@ -45,11 +48,17 @@ export default async function () {
     await page.close();
 
     page = await b.visit(`${RAW}plan.md`);
-    await page.evaluate(() => (document.querySelector('.main').scrollTop = 400));
+    // The top edge falls into the space above a heading, where there is no block.
+    await page.evaluate(() => {
+      const pane = document.querySelector('.main');
+      const heading = [...document.querySelectorAll('.doc h2')].find((h) => h.textContent === 'Rủi ro');
+      pane.scrollTop += heading.getBoundingClientRect().top - pane.getBoundingClientRect().top - 12;
+    });
+    const gap = await top(page);
     await until(async () => (await places()).length === 1, 'the place on GitHub raw is stored');
     await page.close();
     page = await b.visit(`${RAW}plan.md?token=changed`);
-    await until(async () => Math.abs((await scrolled(page)) - 400) <= 3, 'the place on GitHub raw is restored');
+    await near(page, gap, 'the place on GitHub raw is restored');
     await page.getByRole('button', { name: 'Ẩn hoặc hiện tuỳ chỉnh' }).click();
     await page.getByRole('button', { name: 'Nội dung' }).click();
     await page.getByRole('switch', { name: 'Nhớ vị trí đang đọc' }).click();

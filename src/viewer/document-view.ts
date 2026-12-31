@@ -196,12 +196,12 @@ export class DocumentView {
     return block.line + Math.max(0, at);
   }
 
-  /** The block at a height of the window, and how much of it lies above. */
+  /** The first block that reaches below a height of the window. */
   placeAt(top: number): Place | null {
     const block = this.elements.findIndex((el) => el.getBoundingClientRect().bottom > top);
     if (block < 0) return null;
     const box = this.elements[block]!.getBoundingClientRect();
-    return { block, mark: markOf(this.blocks[block]!.source), part: Math.max(0, (top - box.top) / box.height) };
+    return { block, mark: markOf(this.blocks[block]!.source), part: box.height ? (top - box.top) / box.height : 0 };
   }
 
   /** Height of the window at which a place is now. */
