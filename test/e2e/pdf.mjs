@@ -14,11 +14,6 @@ export default async function (shot, out) {
     assert.equal(await page.evaluate(() => document.documentElement.dataset.printed), 'light');
     assert.equal(await page.evaluate(() => document.querySelector('.v').dataset.theme), 'dark');
 
-    // The tab closes itself after printing, before it could be inspected.
-    await b.context.addInitScript(() => {
-      window.close = () => {};
-      window.print = () => (document.documentElement.dataset.printed = 'yes');
-    });
     const raw = await b.visit(`${RAW}diagrams.md`);
     const [tab] = await Promise.all([b.context.waitForEvent('page', { timeout: 8000 }), raw.getByRole('button', { name: 'Lưu thành PDF' }).click()]);
     await tab.locator('html[data-printed]').waitFor({ timeout: 8000 });

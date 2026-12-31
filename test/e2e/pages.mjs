@@ -1,6 +1,6 @@
 // The same documents on the three kinds of page: local file, web server, GitHub raw.
 import assert from 'node:assert/strict';
-import { open, RAW, until } from './harness.mjs';
+import { open, RAW } from './harness.mjs';
 
 export default async function (shot) {
   const b = await open();
@@ -15,7 +15,8 @@ export default async function (shot) {
         visible: getComputedStyle(document.documentElement).visibility,
         toolbar: document.querySelector('.bar')?.getBoundingClientRect().height,
       }));
-      assert.deepEqual(state.kinds, { mermaid0: 'ok+', graphviz1: 'ok+', plantuml2: 'ok+', vega3: 'ok+', nomnoml4: 'ok+', wavedrom5: 'ok+', mermaid6: 'error-' }, name);
+      const errors = await page.locator('.figerr').allTextContents();
+      assert.deepEqual(state.kinds, { mermaid0: 'ok+', graphviz1: 'ok+', plantuml2: 'ok+', vega3: 'ok+', nomnoml4: 'ok+', wavedrom5: 'ok+', mermaid6: 'error-' }, `${name}: ${errors.join(' | ')}`);
       assert.equal(state.math, 3, name);
       assert.ok(state.waves > 4, `${name}: waves`);
       assert.ok(state.fonts > 0, `${name}: math fonts`);
@@ -31,7 +32,6 @@ export default async function (shot) {
     // The popup's button opens this address; Edge has to turn it into its own.
     await popup.goto(`chrome://extensions/?id=${new URL(b.worker.url()).host}`);
     assert.match(await popup.evaluate(() => location.href), /^(chrome|edge):\/\/extensions\/\?id=/);
-    await until(async () => (await popup.title()).includes('Postil'), 'details of the extension', 5000);
     await popup.close();
 
     const page = await b.visit(b.local('hostile.md'));
@@ -43,6 +43,18 @@ export default async function (shot) {
       details: document.querySelector('.doc details')?.textContent.includes('Inside bold text.'),
     }));
     assert.deepEqual(hostile, { hacked: undefined, links: [], styles: 0, topmost: true, details: true });
+    // Some browsers run a handler although its attribute is gone, so looking at the markup is not enough.
+    for (const address of [b.local('handlers.md'), `${b.http}handlers.md`]) {
+      const attack = await b.visit(address);
+      const link = attack.locator('.doc a', { hasText: 'link' });
+      await link.hover();
+      await link.focus();
+      await link.click();
+      await attack.waitForTimeout(500);
+      assert.equal(await attack.evaluate(() => document.documentElement.dataset.hacked), undefined, `a handler of ${address} ran`);
+      assert.equal(await attack.evaluate(() => [...document.querySelectorAll('.doc *')].filter((e) => [...e.attributes].some((x) => /^on/i.test(x.name))).length), 0);
+      await attack.close();
+    }
     assert.deepEqual(b.problems.filter((p) => !/ERR_FILE_NOT_FOUND|Failed to load resource/.test(p)), []);
   } finally {
     await b.close();

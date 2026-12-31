@@ -27,6 +27,11 @@ export async function open({ locale = 'vi-VN', ...options } = {}) {
   manifest.content_scripts[0].matches.push('http://127.0.0.1/*');
   fs.writeFileSync(file, JSON.stringify(manifest));
 
+  // Marks the print tab instead of printing, and keeps it open. A script added by the test tool can come too late for a new tab.
+  fs.writeFileSync(path.join(extension, 'no-print.js'), "window.close = () => {}; window.print = () => (document.documentElement.dataset.printed = 'yes');");
+  const print = path.join(extension, 'print.html');
+  fs.writeFileSync(print, fs.readFileSync(print, 'utf8').replace('<script', '<script src="no-print.js"></script><script'));
+
   const context = await chromium.launchPersistentContext(path.join(work, 'profile'), {
     channel: CHANNEL,
     headless: true,
@@ -47,8 +52,10 @@ export async function open({ locale = 'vi-VN', ...options } = {}) {
     }),
   );
   const server = http.createServer((request, response) => {
-    response.setHeader('content-type', 'text/plain; charset=utf-8');
-    response.end(fixture(path.basename(request.url)));
+    const name = path.basename(new URL(request.url, 'http://localhost').pathname);
+    const known = fs.existsSync(path.join(root, 'test/fixtures', name));
+    response.writeHead(known ? 200 : 404, { 'content-type': 'text/plain; charset=utf-8' });
+    response.end(known ? fixture(name) : '');
   });
   await new Promise((done) => server.listen(0, '127.0.0.1', done));
   const worker = context.serviceWorkers()[0] ?? (await context.waitForEvent('serviceworker'));
