@@ -2,6 +2,8 @@
 
 Paste these into the dashboard of the Chrome Web Store or Microsoft Edge Add-ons. Keep them in step with `static/manifest.json` and `docs/privacy.md`.
 
+Partner Center answered "Access Denied" when earlier texts were saved. These, and the ones in `store/listing`, avoid quotation marks, addresses with `*` and words that look like code. In its one field for host permissions, describe the sites without their patterns.
+
 ## Single purpose
 
 Postil displays Markdown files in a readable form and lets the reader attach notes to passages, which can be copied as text.
@@ -12,13 +14,13 @@ Postil displays Markdown files in a readable form and lets the reader attach not
 When the user opens the popup, Postil reads the address of the current tab to offer turning the viewer on for that site.
 
 **scripting**
-Postil replaces the plain-text view of a Markdown file with its reader by injecting its own packaged script and stylesheet into that page. Diagram and math libraries, also packaged, are injected only when the document contains such content. On sites the user turned on, Postil also registers a small packaged script that checks whether a page is a Markdown file.
+Postil shows a Markdown file in its own reader instead of plain text. The reader's code and styles are part of the package. Diagram and math libraries, also in the package, are loaded only when the document needs them. On sites the user turned on, a small packaged file checks whether a page is a Markdown file.
 
 **storage**
 Saves the user's display settings, notes and reading positions on the user's computer.
 
 **contextMenus**
-Adds one entry, "Note to AI", shown when text is selected in a Markdown file or on a site the user turned on. It does nothing on pages that are not Markdown.
+Adds one menu entry for writing a note, shown when text is selected in a Markdown file or on a site the user turned on. It does nothing on pages that are not Markdown.
 
 **Host permission: file:///\***
 Opening Markdown files from the user's computer is the main use of the extension. The file is also read again while it is open, to show changes made in an editor. The user has to turn on "Allow access to file URLs" for this to work.

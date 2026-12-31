@@ -3,7 +3,7 @@ Postil mở file Markdown thành trang dễ đọc, và gom ghi chú bạn viế
 AI hay viết kế hoạch, báo cáo và tài liệu thiết kế bằng Markdown, thường rất dài. Postil giúp bạn đọc chúng dễ hơn. Thấy chỗ cần sửa thì ghi chú ngay ở đó, khỏi phải tả lại cho AI biết nó nằm ở đâu.
 
 GHI CHÚ THÀNH PROMPT
-• Bôi đen một đoạn, bấm "Ghi chú cho AI" hoặc bấm chuột phải, rồi viết điều cần sửa.
+• Bôi đen một đoạn, bấm nút ghi chú rồi viết điều cần sửa. Bấm chuột phải cũng được.
 • Sao chép từng ghi chú hoặc tất cả. Prompt có sẵn đường dẫn file, số dòng, đoạn trích và yêu cầu của bạn.
 • Sửa được phần mở đầu và kết thúc của prompt.
 
@@ -27,6 +27,6 @@ RIÊNG TƯ
 Cài đặt và ghi chú được lưu trong trình duyệt. Không có máy chủ, không cần tài khoản, không thu thập số liệu sử dụng. Postil chỉ chạy trên file trong máy bạn, trên GitHub raw và trên những trang web bạn đã bật Postil.
 
 ĐỂ MỞ FILE TRÊN MÁY
-Cài xong, mở phần chi tiết của extension trong trình duyệt và bật "Cho phép truy cập vào các URL của tệp" (Allow access to file URLs). Sau đó mở file .md bất kỳ bằng trình duyệt.
+Cài xong, mở phần chi tiết của extension trong trình duyệt và cho phép truy cập vào các URL của tệp. Sau đó mở file Markdown bất kỳ bằng trình duyệt.
 
-Mã nguồn mở: https://github.com/trungnttb/postil
+Postil là phần mềm mã nguồn mở.
